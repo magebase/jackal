@@ -1,0 +1,25 @@
+{
+  "job_id": "bb30dee8-20ec-4604-a586-10edd10c7d97",
+  "entity_source": "artifacts/pixellab/cooling_sentinel_drone_v9_create_image_pixen.png",
+  "frame_count_requested": 16,
+  "frames_written": 17,
+  "output_baseline_gif": "artifacts/pixellab/cooling_sentinel_drone_thermal_scan_anim_v3_16f/cooling_sentinel_drone_thermal_scan_anim_v3_16f.gif",
+  "output_staged_gif": "artifacts/pixellab/cooling_sentinel_drone_thermal_scan_anim_v3_16f/cooling_sentinel_drone_thermal_scan_anim_v3_16f_staged.gif",
+  "action_used": "Cooling Sentinel Drone Thermal Scan, 16f staged. Heavy hover drone, broad silhouette, obvious motion. Hold brace+aperture, core charge, frost vent, iris bloom, pilot laser, wide thermal sweep, contour map, heatmap cyan>amber>red, hotspot pulse, reticle collapse, hard lock, confirm flash, recoil, vane fold-in. FX: scanlines, ping rings, wireframe, heat haze, thermal noise, vapor wisps, sparks, UI motes.",
+  "prompt_source_file": "act-1/cooling-platforms.md",
+  "timing_notes": {
+    "anticipation_hold_frames": [
+      0,
+      1
+    ],
+    "scan_phase_range": [
+      6,
+      10
+    ],
+    "lock_confirm_hold_range": [
+      11,
+      12
+    ],
+    "final_settle_hold_frame": 16
+  }
+}

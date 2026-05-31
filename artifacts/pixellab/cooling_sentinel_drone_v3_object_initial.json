@@ -1,0 +1,91 @@
+{
+  "status_code": 422,
+  "body": {
+    "detail": [
+      {
+        "type": "extra_forbidden",
+        "loc": [
+          "body",
+          "image_size"
+        ],
+        "msg": "Extra inputs are not permitted",
+        "input": {
+          "width": 64,
+          "height": 64
+        }
+      },
+      {
+        "type": "extra_forbidden",
+        "loc": [
+          "body",
+          "detail"
+        ],
+        "msg": "Extra inputs are not permitted",
+        "input": "high detail"
+      },
+      {
+        "type": "extra_forbidden",
+        "loc": [
+          "body",
+          "shading"
+        ],
+        "msg": "Extra inputs are not permitted",
+        "input": "medium shading"
+      },
+      {
+        "type": "extra_forbidden",
+        "loc": [
+          "body",
+          "outline"
+        ],
+        "msg": "Extra inputs are not permitted",
+        "input": "single color black outline"
+      },
+      {
+        "type": "extra_forbidden",
+        "loc": [
+          "body",
+          "text_guidance_scale"
+        ],
+        "msg": "Extra inputs are not permitted",
+        "input": 9.0
+      },
+      {
+        "type": "extra_forbidden",
+        "loc": [
+          "body",
+          "async_mode"
+        ],
+        "msg": "Extra inputs are not permitted",
+        "input": true
+      },
+      {
+        "type": "extra_forbidden",
+        "loc": [
+          "body",
+          "isometric"
+        ],
+        "msg": "Extra inputs are not permitted",
+        "input": false
+      },
+      {
+        "type": "extra_forbidden",
+        "loc": [
+          "body",
+          "output_type"
+        ],
+        "msg": "Extra inputs are not permitted",
+        "input": "dict"
+      },
+      {
+        "type": "extra_forbidden",
+        "loc": [
+          "body",
+          "seed"
+        ],
+        "msg": "Extra inputs are not permitted",
+        "input": 20260601
+      }
+    ]
+  }
+}

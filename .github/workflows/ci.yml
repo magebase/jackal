@@ -1,0 +1,88 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  python-tools:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install python tool deps
+        run: |
+          python -m pip install --upgrade pip
+          if [ -f tools/python/requirements.txt ]; then pip install -r tools/python/requirements.txt; fi
+      - name: Validate content schemas
+        run: python tools/python/validate_content_schemas.py
+      - name: Lint content integrity
+        run: python tools/python/lint_content_integrity.py
+      - name: Scan placeholders
+        run: python tools/python/scan_placeholders.py
+      - name: Run balance harness
+        run: python tools/python/run_balance_harness.py
+      - name: Validate asset manifest
+        run: python tools/python/validate_asset_manifest.py
+      - name: Validate packaging preconditions
+        run: python tools/python/validate_packaging.py
+      - name: Validate frozen contracts
+        run: python tools/python/freeze_contracts.py --check
+      - name: Run release checklist automation
+        run: python tools/python/release_checklist.py
+
+  godot-static-check:
+    runs-on: ubuntu-latest
+    container:
+      image: barichello/godot-ci:4.6.2
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run headless Godot GUT suite
+        run: |
+          godot --headless --path . --script res://addons/gut/gut_cmdln.gd -gdir=res://test -gexit -ginclude_subdirs
+      - name: Run replay smoke
+        run: |
+          godot --headless --path . --script res://tools/godot/replay_smoke_runner.gd
+      - name: Run codec matrix smoke
+        run: |
+          godot --headless --path . --script res://tools/godot/codec_matrix_runner.gd
+      - name: Run replay catalog generation
+        run: |
+          godot --headless --path . --script res://tools/godot/replay_catalog_runner.gd
+      - name: Run release seed parity
+        run: |
+          godot --headless --path . --script res://tools/godot/release_seed_parity_runner.gd
+      - name: Run save corruption resilience
+        run: |
+          godot --headless --path . --script res://tools/godot/save_corruption_runner.gd
+      - name: Run prototype playable smoke
+        run: |
+          godot --headless --path . --script res://tools/godot/prototype_playable_smoke_runner.gd
+      - name: Build smoke markdown summary
+        run: |
+          python tools/python/summarize_codec_reports.py
+      - name: Run pre-release soak (quick)
+        env:
+          GODOT_BIN: godot
+        run: |
+          python tools/python/pre_release_soak.py --iterations 1
+      - name: Build launch candidate summary
+        run: |
+          python tools/python/build_launch_candidate_summary.py
+      - name: Publish smoke summary
+        if: always()
+        run: |
+          cat artifacts/ci_phase_summary.md >> "$GITHUB_STEP_SUMMARY"
+          if [ -f artifacts/launch_candidate_summary.md ]; then cat artifacts/launch_candidate_summary.md >> "$GITHUB_STEP_SUMMARY"; fi
+          if [ -f artifacts/release_checklist_report.md ]; then cat artifacts/release_checklist_report.md >> "$GITHUB_STEP_SUMMARY"; fi
+          if [ -f artifacts/replay_catalog_summary.md ]; then cat artifacts/replay_catalog_summary.md >> "$GITHUB_STEP_SUMMARY"; fi
+      - name: Upload Godot CI artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: godot-ci-artifacts
+          path: |
+            artifacts/*.json
+            artifacts/*.md

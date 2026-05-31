@@ -1,0 +1,37 @@
+[
+  {
+    "seed": 20260529,
+    "status": 500,
+    "resp": {
+      "raw": "Internal Server Error"
+    }
+  },
+  {
+    "seed": 20260530,
+    "status": 500,
+    "resp": {
+      "raw": "Internal Server Error"
+    }
+  },
+  {
+    "seed": 20260531,
+    "status": 500,
+    "resp": {
+      "raw": "Internal Server Error"
+    }
+  },
+  {
+    "seed": 777,
+    "status": 500,
+    "resp": {
+      "raw": "Internal Server Error"
+    }
+  },
+  {
+    "seed": 42,
+    "status": 500,
+    "resp": {
+      "raw": "Internal Server Error"
+    }
+  }
+]

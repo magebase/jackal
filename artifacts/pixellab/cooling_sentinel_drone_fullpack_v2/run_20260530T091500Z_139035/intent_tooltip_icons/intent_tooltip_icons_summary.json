@@ -1,0 +1,30 @@
+{
+  "run_dir": "artifacts/pixellab/cooling_sentinel_drone_fullpack_v2/run_20260530T091500Z_139035",
+  "generated": [
+    {
+      "ability": "Thermal Scan",
+      "file": "artifacts/pixellab/cooling_sentinel_drone_fullpack_v2/run_20260530T091500Z_139035/intent_tooltip_icons/thermal_scan/intent_tooltip_icon.png"
+    },
+    {
+      "ability": "Coolant Burst",
+      "file": "artifacts/pixellab/cooling_sentinel_drone_fullpack_v2/run_20260530T091500Z_139035/intent_tooltip_icons/coolant_burst/intent_tooltip_icon.png"
+    },
+    {
+      "ability": "Rotating Shutters",
+      "file": "artifacts/pixellab/cooling_sentinel_drone_fullpack_v2/run_20260530T091500Z_139035/intent_tooltip_icons/rotating_shutters/intent_tooltip_icon.png"
+    },
+    {
+      "ability": "Pressure Leak",
+      "file": "artifacts/pixellab/cooling_sentinel_drone_fullpack_v2/run_20260530T091500Z_139035/intent_tooltip_icons/pressure_leak/intent_tooltip_icon.png"
+    },
+    {
+      "ability": "Emergency Venting",
+      "file": "artifacts/pixellab/cooling_sentinel_drone_fullpack_v2/run_20260530T091500Z_139035/intent_tooltip_icons/emergency_venting/intent_tooltip_icon.png"
+    },
+    {
+      "ability": "Reboot Protocol",
+      "file": "artifacts/pixellab/cooling_sentinel_drone_fullpack_v2/run_20260530T091500Z_139035/intent_tooltip_icons/reboot_protocol/intent_tooltip_icon.png"
+    }
+  ],
+  "errors": []
+}

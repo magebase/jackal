@@ -1,0 +1,38 @@
+{
+  "generated": [
+    "artifacts/pixellab/cooling_sentinel_drone_fullpack_v2/run_20260530T075949Z_119578/core/cooling_sentinel_drone_idle.png",
+    "artifacts/pixellab/cooling_sentinel_drone_fullpack_v2/run_20260530T075949Z_119578/core/cooling_sentinel_idle_anim.gif",
+    "artifacts/pixellab/cooling_sentinel_drone_fullpack_v2/run_20260530T075949Z_119578/core/cooling_sentinel_hit_anim.gif",
+    "artifacts/pixellab/cooling_sentinel_drone_fullpack_v2/run_20260530T075949Z_119578/core/cooling_sentinel_death_anim.gif",
+    "artifacts/pixellab/cooling_sentinel_drone_fullpack_v2/run_20260530T075949Z_119578/cards/thermal_scan/character_action.gif",
+    "artifacts/pixellab/cooling_sentinel_drone_fullpack_v2/run_20260530T075949Z_119578/cards/coolant_burst/effect_only_sprite.png",
+    "artifacts/pixellab/cooling_sentinel_drone_fullpack_v2/run_20260530T075949Z_119578/cards/coolant_burst/effect_only_animation.gif",
+    "artifacts/pixellab/cooling_sentinel_drone_fullpack_v2/run_20260530T075949Z_119578/cards/thermal_scan/effect_only_sprite.png",
+    "artifacts/pixellab/cooling_sentinel_drone_fullpack_v2/run_20260530T075949Z_119578/cards/thermal_scan/effect_only_animation.gif",
+    "artifacts/pixellab/cooling_sentinel_drone_fullpack_v2/run_20260530T075949Z_119578/cards/coolant_burst/player_target_fx_sprite.png",
+    "artifacts/pixellab/cooling_sentinel_drone_fullpack_v2/run_20260530T075949Z_119578/cards/coolant_burst/player_target_fx_animation.gif",
+    "artifacts/pixellab/cooling_sentinel_drone_fullpack_v2/run_20260530T075949Z_119578/cards/rotating_shutters/character_action.gif",
+    "artifacts/pixellab/cooling_sentinel_drone_fullpack_v2/run_20260530T075949Z_119578/cards/pressure_leak/character_action.gif",
+    "artifacts/pixellab/cooling_sentinel_drone_fullpack_v2/run_20260530T075949Z_119578/cards/rotating_shutters/effect_only_sprite.png",
+    "artifacts/pixellab/cooling_sentinel_drone_fullpack_v2/run_20260530T075949Z_119578/cards/rotating_shutters/effect_only_animation.gif",
+    "artifacts/pixellab/cooling_sentinel_drone_fullpack_v2/run_20260530T075949Z_119578/cards/emergency_venting/character_action.gif",
+    "artifacts/pixellab/cooling_sentinel_drone_fullpack_v2/run_20260530T075949Z_119578/cards/pressure_leak/effect_only_sprite.png",
+    "artifacts/pixellab/cooling_sentinel_drone_fullpack_v2/run_20260530T075949Z_119578/cards/pressure_leak/effect_only_animation.gif",
+    "artifacts/pixellab/cooling_sentinel_drone_fullpack_v2/run_20260530T075949Z_119578/cards/emergency_venting/effect_only_sprite.png",
+    "artifacts/pixellab/cooling_sentinel_drone_fullpack_v2/run_20260530T075949Z_119578/cards/emergency_venting/effect_only_animation.gif",
+    "artifacts/pixellab/cooling_sentinel_drone_fullpack_v2/run_20260530T075949Z_119578/cards/pressure_leak/player_target_fx_sprite.png",
+    "artifacts/pixellab/cooling_sentinel_drone_fullpack_v2/run_20260530T075949Z_119578/cards/pressure_leak/player_target_fx_animation.gif",
+    "artifacts/pixellab/cooling_sentinel_drone_fullpack_v2/run_20260530T075949Z_119578/cards/emergency_venting/player_target_fx_sprite.png",
+    "artifacts/pixellab/cooling_sentinel_drone_fullpack_v2/run_20260530T075949Z_119578/cards/emergency_venting/player_target_fx_animation.gif",
+    "artifacts/pixellab/cooling_sentinel_drone_fullpack_v2/run_20260530T075949Z_119578/cards/reboot_protocol/character_action.gif",
+    "artifacts/pixellab/cooling_sentinel_drone_fullpack_v2/run_20260530T075949Z_119578/cards/reboot_protocol/effect_only_sprite.png",
+    "artifacts/pixellab/cooling_sentinel_drone_fullpack_v2/run_20260530T075949Z_119578/cards/reboot_protocol/effect_only_animation.gif"
+  ],
+  "errors": [
+    {
+      "card": "Coolant Burst",
+      "step": "character_action",
+      "error": "Background job failed: {'usage': {'type': 'usd', 'usd': 0.0}, 'id': '373f8d16-8693-4fa6-9a7a-e831868b19e8', 'status': 'failed', 'created_at': '2026-05-30T08:10:33.877122+00:00', 'last_response': {'type': 'error', 'error': 'Generation failed', 'detail': 'Out of CUDA memory (24 GB total capacity)', 'status': 'failed', 'progress': 0.043478260869565216, 'queue_position': 0}}"
+    }
+  ]
+}

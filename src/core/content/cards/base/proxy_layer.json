@@ -1,0 +1,12 @@
+{
+  "id": "PROXY_LAYER",
+  "name": "Evasive Weave",
+  "cardType": "ward",
+  "arcanaCost": 1,
+  "text": "Gain 7 Firewall. Gain +1 Bandwidth next turn.",
+  "tags": ["Ward", "Utility"],
+  "effects": {
+    "ward": 7,
+    "manaNextTurn": 1
+  }
+}

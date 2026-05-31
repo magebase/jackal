@@ -1,0 +1,389 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/ui/settings_menu_scene.gd" id="1_script"]
+
+[node name="SettingsMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="RootVBox" type="VBoxContainer" parent="Center"]
+layout_mode = 2
+custom_minimum_size = Vector2(980, 680)
+size_flags_horizontal = 4
+
+[node name="Title" type="Label" parent="Center/RootVBox"]
+layout_mode = 2
+text = "Settings"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="Center/RootVBox"]
+layout_mode = 2
+text = "Tabs are ready for gameplay now and pixel-art skinning later."
+horizontal_alignment = 1
+
+[node name="Tabs" type="TabContainer" parent="Center/RootVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="GraphicsTab" type="MarginContainer" parent="Center/RootVBox/Tabs"]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="VBox" type="VBoxContainer" parent="Center/RootVBox/Tabs/GraphicsTab"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="WindowModeLabel" type="Label" parent="Center/RootVBox/Tabs/GraphicsTab/VBox"]
+layout_mode = 2
+text = "Window Mode"
+
+[node name="WindowModeOption" type="OptionButton" parent="Center/RootVBox/Tabs/GraphicsTab/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="ResolutionLabel" type="Label" parent="Center/RootVBox/Tabs/GraphicsTab/VBox"]
+layout_mode = 2
+text = "Resolution"
+
+[node name="ResolutionOption" type="OptionButton" parent="Center/RootVBox/Tabs/GraphicsTab/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="VsyncToggle" type="CheckBox" parent="Center/RootVBox/Tabs/GraphicsTab/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "VSync"
+
+[node name="MaxFpsLabel" type="Label" parent="Center/RootVBox/Tabs/GraphicsTab/VBox"]
+layout_mode = 2
+text = "Max FPS"
+
+[node name="MaxFpsSpin" type="SpinBox" parent="Center/RootVBox/Tabs/GraphicsTab/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+min_value = 30.0
+max_value = 360.0
+value = 120.0
+
+[node name="UiScaleRow" type="HBoxContainer" parent="Center/RootVBox/Tabs/GraphicsTab/VBox"]
+layout_mode = 2
+
+[node name="UiScaleLabel" type="Label" parent="Center/RootVBox/Tabs/GraphicsTab/VBox/UiScaleRow"]
+layout_mode = 2
+text = "UI Scale"
+
+[node name="UiScaleSlider" type="HSlider" parent="Center/RootVBox/Tabs/GraphicsTab/VBox/UiScaleRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = 0.75
+max_value = 1.5
+step = 0.05
+value = 1.0
+
+[node name="UiScaleValue" type="Label" parent="Center/RootVBox/Tabs/GraphicsTab/VBox/UiScaleRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "1.00x"
+
+[node name="ReducedVfxToggle" type="CheckBox" parent="Center/RootVBox/Tabs/GraphicsTab/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Reduced VFX"
+
+[node name="ArtHooksLabel" type="Label" parent="Center/RootVBox/Tabs/GraphicsTab/VBox"]
+layout_mode = 2
+text = "Pixel-Art UI Hooks (slot textures later)"
+
+[node name="ArtHooksRow" type="HBoxContainer" parent="Center/RootVBox/Tabs/GraphicsTab/VBox"]
+layout_mode = 2
+
+[node name="IntentTooltipSlot" type="TextureRect" parent="Center/RootVBox/Tabs/GraphicsTab/VBox/ArtHooksRow"]
+layout_mode = 2
+custom_minimum_size = Vector2(64, 64)
+expand_mode = 1
+stretch_mode = 5
+tooltip_text = "Future slot: enemy intent tooltip icon texture."
+
+[node name="TabIconSlot" type="TextureRect" parent="Center/RootVBox/Tabs/GraphicsTab/VBox/ArtHooksRow"]
+layout_mode = 2
+custom_minimum_size = Vector2(64, 64)
+expand_mode = 1
+stretch_mode = 5
+tooltip_text = "Future slot: settings tab icon texture set."
+
+[node name="FrameSlot" type="TextureRect" parent="Center/RootVBox/Tabs/GraphicsTab/VBox/ArtHooksRow"]
+layout_mode = 2
+custom_minimum_size = Vector2(64, 64)
+expand_mode = 1
+stretch_mode = 5
+tooltip_text = "Future slot: panel/frame skin texture."
+
+[node name="AudioTab" type="MarginContainer" parent="Center/RootVBox/Tabs"]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="VBox" type="VBoxContainer" parent="Center/RootVBox/Tabs/AudioTab"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="MasterSlider" type="HSlider" parent="Center/RootVBox/Tabs/AudioTab/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+min_value = 0.0
+max_value = 1.0
+step = 0.01
+value = 0.8
+tooltip_text = "Master Volume"
+
+[node name="MusicSlider" type="HSlider" parent="Center/RootVBox/Tabs/AudioTab/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+min_value = 0.0
+max_value = 1.0
+step = 0.01
+value = 0.7
+tooltip_text = "Music Volume"
+
+[node name="SfxSlider" type="HSlider" parent="Center/RootVBox/Tabs/AudioTab/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+min_value = 0.0
+max_value = 1.0
+step = 0.01
+value = 0.8
+tooltip_text = "SFX Volume"
+
+[node name="UiSlider" type="HSlider" parent="Center/RootVBox/Tabs/AudioTab/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+min_value = 0.0
+max_value = 1.0
+step = 0.01
+value = 0.8
+tooltip_text = "UI Volume"
+
+[node name="MuteRow" type="HBoxContainer" parent="Center/RootVBox/Tabs/AudioTab/VBox"]
+layout_mode = 2
+
+[node name="MuteMaster" type="CheckBox" parent="Center/RootVBox/Tabs/AudioTab/VBox/MuteRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Mute Master"
+
+[node name="MuteMusic" type="CheckBox" parent="Center/RootVBox/Tabs/AudioTab/VBox/MuteRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Mute Music"
+
+[node name="MuteSfx" type="CheckBox" parent="Center/RootVBox/Tabs/AudioTab/VBox/MuteRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Mute SFX"
+
+[node name="MuteUi" type="CheckBox" parent="Center/RootVBox/Tabs/AudioTab/VBox/MuteRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Mute UI"
+
+[node name="GameplayTab" type="MarginContainer" parent="Center/RootVBox/Tabs"]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="VBox" type="VBoxContainer" parent="Center/RootVBox/Tabs/GameplayTab"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="DifficultyOption" type="OptionButton" parent="Center/RootVBox/Tabs/GameplayTab/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="TutorialToggle" type="CheckBox" parent="Center/RootVBox/Tabs/GameplayTab/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Tutorial Hints"
+
+[node name="ConfirmEndTurnToggle" type="CheckBox" parent="Center/RootVBox/Tabs/GameplayTab/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Confirm End Turn"
+
+[node name="CombatSpeedRow" type="HBoxContainer" parent="Center/RootVBox/Tabs/GameplayTab/VBox"]
+layout_mode = 2
+
+[node name="CombatSpeedLabel" type="Label" parent="Center/RootVBox/Tabs/GameplayTab/VBox/CombatSpeedRow"]
+layout_mode = 2
+text = "Combat Speed"
+
+[node name="CombatSpeedSlider" type="HSlider" parent="Center/RootVBox/Tabs/GameplayTab/VBox/CombatSpeedRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = 0.75
+max_value = 2.0
+step = 0.05
+value = 1.0
+
+[node name="CombatSpeedValue" type="Label" parent="Center/RootVBox/Tabs/GameplayTab/VBox/CombatSpeedRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "1.00x"
+
+[node name="ShowIntentTooltipsToggle" type="CheckBox" parent="Center/RootVBox/Tabs/GameplayTab/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Show Enemy Intent Tooltips"
+
+[node name="AccessibilityTab" type="MarginContainer" parent="Center/RootVBox/Tabs"]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="VBox" type="VBoxContainer" parent="Center/RootVBox/Tabs/AccessibilityTab"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="ColorblindOption" type="OptionButton" parent="Center/RootVBox/Tabs/AccessibilityTab/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="HighContrastToggle" type="CheckBox" parent="Center/RootVBox/Tabs/AccessibilityTab/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "High Contrast UI"
+
+[node name="LargerTextToggle" type="CheckBox" parent="Center/RootVBox/Tabs/AccessibilityTab/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Larger Text"
+
+[node name="ScreenShakeRow" type="HBoxContainer" parent="Center/RootVBox/Tabs/AccessibilityTab/VBox"]
+layout_mode = 2
+
+[node name="ScreenShakeLabel" type="Label" parent="Center/RootVBox/Tabs/AccessibilityTab/VBox/ScreenShakeRow"]
+layout_mode = 2
+text = "Screen Shake"
+
+[node name="ScreenShakeSlider" type="HSlider" parent="Center/RootVBox/Tabs/AccessibilityTab/VBox/ScreenShakeRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = 0.0
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="ScreenShakeValue" type="Label" parent="Center/RootVBox/Tabs/AccessibilityTab/VBox/ScreenShakeRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "1.00"
+
+[node name="FlashReductionRow" type="HBoxContainer" parent="Center/RootVBox/Tabs/AccessibilityTab/VBox"]
+layout_mode = 2
+
+[node name="FlashReductionLabel" type="Label" parent="Center/RootVBox/Tabs/AccessibilityTab/VBox/FlashReductionRow"]
+layout_mode = 2
+text = "Flash Reduction"
+
+[node name="FlashReductionSlider" type="HSlider" parent="Center/RootVBox/Tabs/AccessibilityTab/VBox/FlashReductionRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = 0.0
+max_value = 1.0
+step = 0.05
+value = 0.0
+
+[node name="FlashReductionValue" type="Label" parent="Center/RootVBox/Tabs/AccessibilityTab/VBox/FlashReductionRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "0.00"
+
+[node name="ControlsTab" type="MarginContainer" parent="Center/RootVBox/Tabs"]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="VBox" type="VBoxContainer" parent="Center/RootVBox/Tabs/ControlsTab"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="ControlsPresetOption" type="OptionButton" parent="Center/RootVBox/Tabs/ControlsTab/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="HoldToSkipToggle" type="CheckBox" parent="Center/RootVBox/Tabs/ControlsTab/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Hold To Skip"
+
+[node name="QuickCastToggle" type="CheckBox" parent="Center/RootVBox/Tabs/ControlsTab/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Enable Quick Cast"
+
+[node name="BindingsPreview" type="RichTextLabel" parent="Center/RootVBox/Tabs/ControlsTab/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+bbcode_enabled = false
+fit_content = false
+scroll_active = true
+custom_minimum_size = Vector2(0, 220)
+
+[node name="Footer" type="HBoxContainer" parent="Center/RootVBox"]
+layout_mode = 2
+alignment = 1
+
+[node name="ApplyButton" type="Button" parent="Center/RootVBox/Footer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Apply"
+
+[node name="RevertButton" type="Button" parent="Center/RootVBox/Footer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Revert"
+
+[node name="DefaultsButton" type="Button" parent="Center/RootVBox/Footer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Load Defaults"
+
+[node name="BackButton" type="Button" parent="Center/RootVBox/Footer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Back"
+
+[node name="StatusLabel" type="Label" parent="Center/RootVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = ""
+horizontal_alignment = 1

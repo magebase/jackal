@@ -1,0 +1,1 @@
+{"id":"steel_templar","name":"Steel Inquisitor","hp":28,"intentPattern":[{"type":"guard","amount":6},{"type":"attack","amount":5}],"tags":["elite"]}

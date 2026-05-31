@@ -1,0 +1,30 @@
+{
+  "ok": true,
+  "iterations": 1,
+  "checks": [
+    {
+      "iteration": 1,
+      "script": "res://tools/godot/replay_smoke_runner.gd",
+      "ok": true,
+      "exit_code": 0,
+      "stdout": "Godot Engine v4.6.2.stable.official.71f334935 - https://godotengine.org\n\nReplay smoke passed\n",
+      "stderr": ""
+    },
+    {
+      "iteration": 1,
+      "script": "res://tools/godot/codec_matrix_runner.gd",
+      "ok": true,
+      "exit_code": 0,
+      "stdout": "Godot Engine v4.6.2.stable.official.71f334935 - https://godotengine.org\n\nCodec matrix smoke passed\n",
+      "stderr": ""
+    },
+    {
+      "iteration": 1,
+      "script": "res://tools/godot/replay_catalog_runner.gd",
+      "ok": true,
+      "exit_code": 0,
+      "stdout": "Godot Engine v4.6.2.stable.official.71f334935 - https://godotengine.org\n\nReplay catalog generated\n",
+      "stderr": ""
+    }
+  ]
+}

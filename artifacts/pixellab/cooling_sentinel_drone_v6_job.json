@@ -1,0 +1,30 @@
+{
+  "status_code": 200,
+  "body": {
+    "usage": {
+      "type": "usd",
+      "usd": 0.0
+    },
+    "id": "6e7a5177-79cc-4ca0-8f27-d7ec9eff1817",
+    "status": "failed",
+    "created_at": "2026-05-29T23:35:08.556339+00:00",
+    "last_response": {
+      "code": 504,
+      "type": "error",
+      "view": "side",
+      "trace": null,
+      "detail": "Connection timed out. The server took too long to respond. Please try again.",
+      "status": "initializing",
+      "progress": 0.05,
+      "limit_type": null,
+      "template_id": "mannequin",
+      "character_id": "b4155871-d37e-4e93-b4b4-9981704bfc00",
+      "n_directions": 4,
+      "character_name": "Pixel art sprite of Cooling Sentinel Drone, a heavy floating defense platform in idle stance, non-humanoid silhouette, broad armored core with twin side coolant pods, underside anti-grav thruster ring, and rotating shield vanes around the center mass. Make it look like a hovering sentry drone, not a person. Thick chunky proportions, compact vertical profile, wide shoulder-like mass, short appendages, and strong readable silhouette at 64x64. Cyberpunk cybermystic art direction with dark navy and gunmetal base armor, bright cyan coolant lines, cold white highlights, and restrained orange warning heat vents. Palette lock: #070B12 #1B2738 #8FD0FF #33E8FF #F2FAFF #FF8A2A. 64-bit style pixel art rendering with crisp cluster control, clean line economy, high contrast edge readability, no text, transparent background. Direction contract: side-view sidescroller sheet with reliable south-facing readability in the set and a combat-usable left-facing profile for enemy UI. Detail target: high detail with disciplined anti-noise pixel placement; avoid thin limbs, avoid humanoid anatomy, avoid biped stance",
+      "queue_position": 0,
+      "directions_type": "4-directions",
+      "number_of_frames": 1,
+      "character_description": "Pixel art sprite of Cooling Sentinel Drone, a heavy floating defense platform in idle stance, non-humanoid silhouette, broad armored core with twin side coolant pods, underside anti-grav thruster ring, and rotating shield vanes around the center mass. Make it look like a hovering sentry drone, not a person. Thick chunky proportions, compact vertical profile, wide shoulder-like mass, short appendages, and strong readable silhouette at 64x64. Cyberpunk cybermystic art direction with dark navy and gunmetal base armor, bright cyan coolant lines, cold white highlights, and restrained orange warning heat vents. Palette lock: #070B12 #1B2738 #8FD0FF #33E8FF #F2FAFF #FF8A2A. 64-bit style pixel art rendering with crisp cluster control, clean line economy, high contrast edge readability, no text, transparent background. Direction contract: side-view sidescroller sheet with reliable south-facing readability in the set and a combat-usable left-facing profile for enemy UI. Detail target: high detail with disciplined anti-noise pixel placement; avoid thin limbs, avoid humanoid anatomy, avoid biped stance"
+    }
+  }
+}

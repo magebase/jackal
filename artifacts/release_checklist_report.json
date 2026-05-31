@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "checks": [
+    {
+      "command": "/home/aqua/dungeon-ecosystem-simulator/.venv/bin/python tools/python/validate_content_schemas.py",
+      "ok": true,
+      "exit_code": 0,
+      "stdout": "Schema validation passed.\n",
+      "stderr": ""
+    },
+    {
+      "command": "/home/aqua/dungeon-ecosystem-simulator/.venv/bin/python tools/python/lint_content_integrity.py",
+      "ok": true,
+      "exit_code": 0,
+      "stdout": "Content lint passed.\n",
+      "stderr": ""
+    },
+    {
+      "command": "/home/aqua/dungeon-ecosystem-simulator/.venv/bin/python tools/python/scan_placeholders.py",
+      "ok": true,
+      "exit_code": 0,
+      "stdout": "Placeholder scan passed.\n",
+      "stderr": ""
+    },
+    {
+      "command": "/home/aqua/dungeon-ecosystem-simulator/.venv/bin/python tools/python/validate_asset_manifest.py",
+      "ok": true,
+      "exit_code": 0,
+      "stdout": "Asset manifest validation passed.\n",
+      "stderr": ""
+    },
+    {
+      "command": "/home/aqua/dungeon-ecosystem-simulator/.venv/bin/python tools/python/validate_packaging.py",
+      "ok": true,
+      "exit_code": 0,
+      "stdout": "Packaging validation passed.\n",
+      "stderr": ""
+    },
+    {
+      "command": "/home/aqua/dungeon-ecosystem-simulator/.venv/bin/python tools/python/freeze_contracts.py --check",
+      "ok": true,
+      "exit_code": 0,
+      "stdout": "Contracts freeze check passed.\n",
+      "stderr": ""
+    }
+  ]
+}

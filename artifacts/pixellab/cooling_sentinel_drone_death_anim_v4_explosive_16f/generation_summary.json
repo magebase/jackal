@@ -1,0 +1,10 @@
+{
+  "job_id": "131d1562-ce24-4d87-8d68-490fa1caccea",
+  "idle_source": "artifacts/pixellab/cooling_sentinel_drone_v9_create_image_pixen.png",
+  "frame_count_requested": 16,
+  "frames_written": 17,
+  "climax_index": 9,
+  "collapse_index": 13,
+  "output_baseline_gif": "artifacts/pixellab/cooling_sentinel_drone_death_anim_v4_explosive_16f/cooling_sentinel_drone_death_anim_v4_explosive_16f.gif",
+  "output_dramatic_gif": "artifacts/pixellab/cooling_sentinel_drone_death_anim_v4_explosive_16f/cooling_sentinel_drone_death_anim_v4_explosive_16f_dramatic.gif"
+}

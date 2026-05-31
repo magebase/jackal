@@ -1,0 +1,100 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/ui/combat_card_widget.gd" id="1_script"]
+
+[node name="CombatCardWidget" type="PanelContainer"]
+custom_minimum_size = Vector2(236, 332)
+script = ExtResource("1_script")
+
+[node name="VBox" type="VBoxContainer" parent="."]
+layout_mode = 2
+offset_left = 6.0
+offset_top = 6.0
+offset_right = 6.0
+offset_bottom = 6.0
+theme_override_constants/separation = 8
+
+[node name="HeaderRow" type="HBoxContainer" parent="VBox"]
+layout_mode = 2
+
+[node name="NameLabel" type="Label" parent="VBox/HeaderRow"]
+unique_name_in_owner = true
+text = "Card"
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 20
+
+[node name="CostLabel" type="Label" parent="VBox/HeaderRow"]
+unique_name_in_owner = true
+text = "M 0"
+horizontal_alignment = 2
+theme_override_font_sizes/font_size = 22
+
+[node name="ArtPanel" type="PanelContainer" parent="VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+custom_minimum_size = Vector2(0, 140)
+
+[node name="ArtRect" type="TextureRect" parent="VBox/ArtPanel"]
+unique_name_in_owner = true
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 6
+
+[node name="MetaRow" type="HBoxContainer" parent="VBox"]
+layout_mode = 2
+
+[node name="TypeLabel" type="Label" parent="VBox/MetaRow"]
+unique_name_in_owner = true
+text = "TYPE"
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 12
+
+[node name="RarityLabel" type="Label" parent="VBox/MetaRow"]
+unique_name_in_owner = true
+text = "COMMON"
+horizontal_alignment = 1
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 12
+
+[node name="TargetLabel" type="Label" parent="VBox/MetaRow"]
+unique_name_in_owner = true
+text = "TARGET"
+horizontal_alignment = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 12
+
+[node name="StatRow" type="HBoxContainer" parent="VBox"]
+layout_mode = 2
+
+[node name="DmgLabel" type="Label" parent="VBox/StatRow"]
+unique_name_in_owner = true
+text = "DMG 0"
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 14
+
+[node name="WardLabel" type="Label" parent="VBox/StatRow"]
+unique_name_in_owner = true
+text = "WARD 0"
+horizontal_alignment = 2
+theme_override_font_sizes/font_size = 14
+
+[node name="TextLabel" type="Label" parent="VBox"]
+unique_name_in_owner = true
+autowrap_mode = 3
+text = "Effect"
+clip_text = true
+theme_override_font_sizes/font_size = 13
+
+[node name="CardIdLabel" type="Label" parent="VBox"]
+unique_name_in_owner = true
+text = "ID"
+modulate = Color(0.7, 0.76, 0.88, 0.8)
+theme_override_font_sizes/font_size = 11
+
+[node name="KeywordsLabel" type="Label" parent="VBox"]
+unique_name_in_owner = true
+autowrap_mode = 3
+text = "Keywords"
+modulate = Color(0.82, 0.86, 0.95, 0.88)
+theme_override_font_sizes/font_size = 11
+

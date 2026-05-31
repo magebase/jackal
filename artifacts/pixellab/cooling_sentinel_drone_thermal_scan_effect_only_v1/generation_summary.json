@@ -1,0 +1,11 @@
+{
+  "create_job_id": null,
+  "animate_job_id": "ea1c06a1-ea58-4f4d-a3ab-7d3a43b09e7c",
+  "sprite_prompt": "Pixel art 64x64 transparent-background VFX icon only for Cooling Sentinel Drone Thermal Scan: concentric scan rings, horizontal thermal beam bar, reticle shard cluster, contour wireframe tile, hotspot core cyan->amber->red, clean black outline, high contrast, no text, no character body. Palette #8FD0FF #33E8FF #F2FAFF #FF8A2A #070B12.",
+  "animate_action": "Thermal Scan effect only, 16f staged: lattice ignite, ping rings expand, horizontal sweep, contour wireframe reveal, heatmap cyan>amber>red bloom, hotspot pulse, reticle orbit-collapse, hard lock snap, confirm flash, thin shock ring, UI shards + frost motes + thermal haze fade. No character body.",
+  "frame_count_requested": 16,
+  "frames_written": 17,
+  "sprite_png": "artifacts/pixellab/cooling_sentinel_drone_thermal_scan_effect_only_v1/thermal_scan_effect_only_sprite.png",
+  "baseline_gif": "artifacts/pixellab/cooling_sentinel_drone_thermal_scan_effect_only_v1/cooling_sentinel_drone_thermal_scan_effect_only_v1.gif",
+  "staged_gif": "artifacts/pixellab/cooling_sentinel_drone_thermal_scan_effect_only_v1/cooling_sentinel_drone_thermal_scan_effect_only_v1_staged.gif"
+}

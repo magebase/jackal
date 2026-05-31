@@ -1,0 +1,12 @@
+{
+  "id": "WEAVER_WEAVE_BARRIER",
+  "name": "Weave Barrier",
+  "cardType": "ward",
+  "arcanaCost": 1,
+  "targetMode": "self",
+  "text": "Gain 5 Evasion Weave.",
+  "tags": ["Ward", "Weaver"],
+  "effects": {
+    "ward": 5
+  }
+}

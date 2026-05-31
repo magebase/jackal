@@ -1,0 +1,11 @@
+{
+  "id": "DAEMON_UPLINK",
+  "name": "Veil Expansion",
+  "cardType": "enchantment",
+  "arcanaCost": 1,
+  "text": "Expand active daemon slots by 1.",
+  "tags": ["Daemon", "Utility"],
+  "effects": {
+    "daemonSlotsDelta": 1
+  }
+}

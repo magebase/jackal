@@ -1,0 +1,45 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/ui/combat_shell.gd" id="1_ui"]
+
+[node name="CombatShell" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ui")
+
+[node name="VBox" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = 24.0
+offset_right = -24.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HandLabel" type="Label" parent="VBox"]
+unique_name_in_owner = true
+text = "Hand:"
+
+[node name="IntentLabel" type="Label" parent="VBox"]
+unique_name_in_owner = true
+text = "Intent:"
+
+[node name="StatusLabel" type="Label" parent="VBox"]
+unique_name_in_owner = true
+text = "Status:"
+
+[node name="PlayLineLabel" type="Label" parent="VBox"]
+unique_name_in_owner = true
+text = "Play Line:"
+
+[node name="ResultLabel" type="Label" parent="VBox"]
+unique_name_in_owner = true
+text = "Result:"
+autowrap_mode = 3

@@ -1,0 +1,1 @@
+{"schema_version":1,"combat_state":{"turn_index":1,"player_arcana":3,"rng_seed":42,"event_log":[],"max_player_hp":50,"player_hp":50,"max_enemy_hp":60,"enemy_hp":60,"combat_over":false,"winner":"","draw_pile":[],"hand":[],"discard_pile":[],"enemy_intent":{"type":"attack","amount":3},"enemy_ids":[],"active_enemy_id":""}}

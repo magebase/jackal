@@ -1,0 +1,1 @@
+{"id":"the_reflector","name":"Hivemind Swarm","hp":90,"mechanic":"reflect_repeated_patterns","intentPattern":[{"type":"attack","amount":9}],"tags":["boss"]}

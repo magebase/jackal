@@ -1,0 +1,1 @@
+{"id":"goblin_raider","name":"Scrap Raider","hp":18,"intentPattern":[{"type":"attack","amount":4}],"tags":["basic"]}

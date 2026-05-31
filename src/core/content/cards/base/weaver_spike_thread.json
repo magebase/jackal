@@ -1,0 +1,12 @@
+{
+  "id": "WEAVER_SPIKE_THREAD",
+  "name": "Spike Thread",
+  "cardType": "attack",
+  "arcanaCost": 1,
+  "targetMode": "enemy",
+  "text": "Thread-cut one enemy for 6 damage.",
+  "tags": ["Strike", "Weaver"],
+  "effects": {
+    "damage": 6
+  }
+}

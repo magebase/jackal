@@ -1,0 +1,1 @@
+{"id":"slime_oracle","name":"Gel Oracle","hp":19,"intentPattern":[{"type":"guard","amount":4},{"type":"attack","amount":3}],"tags":["basic"]}

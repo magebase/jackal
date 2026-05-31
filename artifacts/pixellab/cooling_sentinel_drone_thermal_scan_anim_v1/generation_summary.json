@@ -1,0 +1,7 @@
+{
+  "job_id": "93c74c79-7bba-487c-afaf-93a9eee20e57",
+  "frame_count_requested": 8,
+  "frames_written": 9,
+  "output_gif": "artifacts/pixellab/cooling_sentinel_drone_thermal_scan_anim_v1/cooling_sentinel_drone_thermal_scan_anim_v1.gif",
+  "action_used": "Cooling Sentinel Drone Thermal Scan enemy-turn action with prep motion, snappy execution, recoil lock; alpha-safe edges; stable silhouette readability; startup glow, motion trail, impact spark, settle particles; ACT1_CYBERMYSTIC_SHARED_V3 style DNA; Detail Density TRIPLE; clear FG/MG/BG separation."
+}

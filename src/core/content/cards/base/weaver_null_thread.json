@@ -1,0 +1,13 @@
+{
+  "id": "WEAVER_NULL_THREAD",
+  "name": "Null Thread",
+  "cardType": "attack",
+  "arcanaCost": 1,
+  "targetMode": "enemy",
+  "text": "Deal 4 damage and apply 2 Lag to enemy intent.",
+  "tags": ["Attack", "Lag", "Weaver"],
+  "effects": {
+    "damage": 4,
+    "lagEnemyTurns": 2
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "datacenterdescent.boss.schema.json",
+  "title": "Data Center Descent Boss",
+  "type": "object",
+  "required": ["id", "name", "hp", "mechanic", "intentPattern", "tags"],
+  "properties": {
+    "id": {"type": "string", "minLength": 1},
+    "name": {"type": "string", "minLength": 1},
+    "hp": {"type": "integer", "minimum": 1},
+    "mechanic": {"type": "string", "minLength": 1},
+    "intentPattern": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["type", "amount"],
+        "properties": {
+          "type": {"type": "string", "minLength": 1},
+          "amount": {"type": "integer", "minimum": 0}
+        },
+        "additionalProperties": false
+      }
+    },
+    "tags": {"type": "array", "items": {"type": "string"}, "minItems": 1}
+  },
+  "additionalProperties": false
+}

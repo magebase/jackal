@@ -1,0 +1,1 @@
+{"id":"grave_scribe","name":"Archive Scribe","hp":22,"intentPattern":[{"type":"attack","amount":3},{"type":"attack","amount":5}],"tags":["basic"]}

@@ -1,0 +1,12 @@
+{
+  "id": "MALICIOUS_SCRIPT",
+  "name": "Rootkit Virus",
+  "cardType": "attack",
+  "arcanaCost": 1,
+  "text": "Deal 8 damage and inject 3 Memory Leak.",
+  "tags": ["Attack", "MemoryLeak"],
+  "effects": {
+    "damage": 8,
+    "memoryLeak": 3
+  }
+}

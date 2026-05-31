@@ -1,0 +1,61 @@
+{
+  "generated": [
+    "artifacts/pixellab/cooling_sentinel_drone_fullpack_v2/run_20260530T091500Z_139035/core/cooling_sentinel_drone_idle.png",
+    "artifacts/pixellab/cooling_sentinel_drone_fullpack_v2/run_20260530T091500Z_139035/core/cooling_sentinel_idle_anim.gif",
+    "artifacts/pixellab/cooling_sentinel_drone_fullpack_v2/run_20260530T091500Z_139035/core/cooling_sentinel_hit_anim.gif",
+    "artifacts/pixellab/cooling_sentinel_drone_fullpack_v2/run_20260530T091500Z_139035/core/cooling_sentinel_death_anim.gif",
+    "artifacts/pixellab/cooling_sentinel_drone_fullpack_v2/run_20260530T091500Z_139035/cards/thermal_scan/character_action.gif",
+    "artifacts/pixellab/cooling_sentinel_drone_fullpack_v2/run_20260530T091500Z_139035/cards/coolant_burst/effect_only_sprite.png",
+    "artifacts/pixellab/cooling_sentinel_drone_fullpack_v2/run_20260530T091500Z_139035/cards/coolant_burst/effect_only_animation.gif",
+    "artifacts/pixellab/cooling_sentinel_drone_fullpack_v2/run_20260530T091500Z_139035/cards/pressure_leak/effect_only_sprite.png",
+    "artifacts/pixellab/cooling_sentinel_drone_fullpack_v2/run_20260530T091500Z_139035/cards/pressure_leak/effect_only_animation.gif",
+    "artifacts/pixellab/cooling_sentinel_drone_fullpack_v2/run_20260530T091500Z_139035/cards/emergency_venting/character_action.gif",
+    "artifacts/pixellab/cooling_sentinel_drone_fullpack_v2/run_20260530T091500Z_139035/cards/emergency_venting/effect_only_sprite.png",
+    "artifacts/pixellab/cooling_sentinel_drone_fullpack_v2/run_20260530T091500Z_139035/cards/emergency_venting/effect_only_animation.gif",
+    "artifacts/pixellab/cooling_sentinel_drone_fullpack_v2/run_20260530T091500Z_139035/cards/reboot_protocol/character_action.gif",
+    "artifacts/pixellab/cooling_sentinel_drone_fullpack_v2/run_20260530T091500Z_139035/cards/reboot_protocol/effect_only_sprite.png",
+    "artifacts/pixellab/cooling_sentinel_drone_fullpack_v2/run_20260530T091500Z_139035/cards/reboot_protocol/effect_only_animation.gif"
+  ],
+  "errors": [
+    {
+      "card": "Coolant Burst",
+      "step": "character_action",
+      "error": "Timed out waiting for completion"
+    },
+    {
+      "card": "Thermal Scan",
+      "step": "effect_pipeline",
+      "error": "Timed out waiting for completion"
+    },
+    {
+      "card": "Coolant Burst",
+      "step": "effect_pipeline",
+      "error": "Timed out waiting for completion"
+    },
+    {
+      "card": "Rotating Shutters",
+      "step": "character_action",
+      "error": "Timed out waiting for completion"
+    },
+    {
+      "card": "Pressure Leak",
+      "step": "character_action",
+      "error": "Timed out waiting for completion"
+    },
+    {
+      "card": "Rotating Shutters",
+      "step": "effect_pipeline",
+      "error": "Timed out waiting for completion"
+    },
+    {
+      "card": "Pressure Leak",
+      "step": "effect_pipeline",
+      "error": "Timed out waiting for completion"
+    },
+    {
+      "card": "Emergency Venting",
+      "step": "effect_pipeline",
+      "error": "Timed out waiting for completion"
+    }
+  ]
+}

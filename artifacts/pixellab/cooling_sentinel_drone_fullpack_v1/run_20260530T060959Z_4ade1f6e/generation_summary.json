@@ -1,0 +1,17 @@
+{
+  "generated": [
+    "artifacts/pixellab/cooling_sentinel_drone_fullpack_v1/run_20260530T060959Z_4ade1f6e/cooling_sentinel_idle_sprite.png",
+    {
+      "file": "artifacts/pixellab/cooling_sentinel_drone_fullpack_v1/run_20260530T060959Z_4ade1f6e/gifs/cooling_sentinel_idle_anim.gif",
+      "frames": 17
+    },
+    {
+      "file": "artifacts/pixellab/cooling_sentinel_drone_fullpack_v1/run_20260530T060959Z_4ade1f6e/gifs/cooling_sentinel_hit_anim.gif",
+      "frames": 17
+    },
+    {
+      "file": "artifacts/pixellab/cooling_sentinel_drone_fullpack_v1/run_20260530T060959Z_4ade1f6e/gifs/cooling_sentinel_death_anim.gif",
+      "frames": 17
+    }
+  ]
+}

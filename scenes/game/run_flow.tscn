@@ -1,0 +1,156 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/ui/run_flow_scene.gd" id="1_script"]
+
+[node name="RunFlow" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.04, 0.05, 0.08, 1)
+
+[node name="Margin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = 24.0
+offset_right = -24.0
+offset_bottom = -24.0
+
+[node name="RootVBox" type="VBoxContainer" parent="Margin"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 12
+
+[node name="StageTitleLabel" type="Label" parent="Margin/RootVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Run Setup"
+
+[node name="StageSubtitleLabel" type="Label" parent="Margin/RootVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Choose your character"
+
+[node name="StatusLabel" type="RichTextLabel" parent="Margin/RootVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+fit_content = true
+scroll_active = false
+text = ""
+
+[node name="CharacterPanel" type="PanelContainer" parent="Margin/RootVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="CharacterVBox" type="VBoxContainer" parent="Margin/RootVBox/CharacterPanel"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 8
+
+[node name="CharacterPrompt" type="Label" parent="Margin/RootVBox/CharacterPanel/CharacterVBox"]
+layout_mode = 2
+text = "Pick a player character"
+
+[node name="CharacterButtons" type="VBoxContainer" parent="Margin/RootVBox/CharacterPanel/CharacterVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 6
+
+[node name="BiomePanel" type="PanelContainer" parent="Margin/RootVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+visible = false
+
+[node name="BiomeVBox" type="VBoxContainer" parent="Margin/RootVBox/BiomePanel"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 8
+
+[node name="BiomePrompt" type="Label" parent="Margin/RootVBox/BiomePanel/BiomeVBox"]
+layout_mode = 2
+text = "Tier 1 Biomes"
+
+[node name="BiomeCardsRow" type="HBoxContainer" parent="Margin/RootVBox/BiomePanel/BiomeVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 10
+
+[node name="MapPanel" type="PanelContainer" parent="Margin/RootVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+visible = false
+
+[node name="MapVBox" type="VBoxContainer" parent="Margin/RootVBox/MapPanel"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 8
+
+[node name="CurrentNodeLabel" type="Label" parent="Margin/RootVBox/MapPanel/MapVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Current Node"
+
+[node name="NextNodesLabel" type="Label" parent="Margin/RootVBox/MapPanel/MapVBox"]
+layout_mode = 2
+text = "Select next node"
+
+[node name="NextNodesContainer" type="VBoxContainer" parent="Margin/RootVBox/MapPanel/MapVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 6
+
+[node name="MapButtonsRow" type="HBoxContainer" parent="Margin/RootVBox/MapPanel/MapVBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="ConfirmNodeButton" type="Button" parent="Margin/RootVBox/MapPanel/MapVBox/MapButtonsRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Confirm Node"
+
+[node name="ResolveNodeButton" type="Button" parent="Margin/RootVBox/MapPanel/MapVBox/MapButtonsRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Resolve Current Node"
+
+[node name="BottomRow" type="HBoxContainer" parent="Margin/RootVBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="BackTitleButton" type="Button" parent="Margin/RootVBox/BottomRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Back to Title"
+
+[node name="SaveQuitButton" type="Button" parent="Margin/RootVBox/BottomRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Save & Quit"

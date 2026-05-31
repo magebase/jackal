@@ -1,0 +1,13 @@
+{
+  "id": "NETWEAVER_PROBE_GLITCH",
+  "name": "Probe Glitch",
+  "cardType": "attack",
+  "arcanaCost": 1,
+  "targetMode": "enemy",
+  "text": "Deal 4 damage and apply 2 intent lag.",
+  "tags": ["Attack", "Lag", "Netweaver"],
+  "effects": {
+    "damage": 4,
+    "lagEnemyTurns": 2
+  }
+}

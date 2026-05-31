@@ -1,0 +1,1 @@
+{"id":"shield_wisp","name":"Firewall Wisp","hp":16,"intentPattern":[{"type":"guard","amount":5},{"type":"attack","amount":2}],"tags":["basic"]}

@@ -1,0 +1,9 @@
+{
+  "job_id": "d10745e1-5e42-4190-b6f6-99db26758a53",
+  "seed_png": "artifacts/pixellab/cooling_sentinel_drone_thermal_scan_effect_only_v2_pure_overlay/thermal_scan_effect_only_seed_pure_overlay.png",
+  "action_used": "PURE overlay FX only, NO drone/character/object silhouettes. 16f thermal scan hit overlay: scanline lattice ignite, concentric ping rings expand, horizontal sweep beam pass, contour wireframe + cyan>amber>red hotspot map resolve, reticle shards orbit-collapse hard-lock, confirm flash + thin shock ring, then UI fragments, frost motes, heat haze fade. Transparent alpha-safe, centered over player.",
+  "frame_count_requested": 16,
+  "frames_written": 17,
+  "baseline_gif": "artifacts/pixellab/cooling_sentinel_drone_thermal_scan_effect_only_v2_pure_overlay/cooling_sentinel_drone_thermal_scan_effect_only_v2_pure_overlay.gif",
+  "staged_gif": "artifacts/pixellab/cooling_sentinel_drone_thermal_scan_effect_only_v2_pure_overlay/cooling_sentinel_drone_thermal_scan_effect_only_v2_pure_overlay_staged.gif"
+}

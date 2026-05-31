@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "datacenterdescent.card.schema.json",
+  "title": "Data Center Descent Card",
+  "type": "object",
+  "required": ["id", "name", "cardType", "arcanaCost", "tags", "effects"],
+  "properties": {
+    "id": {"type": "string", "minLength": 1},
+    "name": {"type": "string", "minLength": 1},
+    "cardType": {"type": "string", "enum": ["attack", "ward", "enchantment"]},
+    "arcanaCost": {"type": "integer", "minimum": 0},
+    "targetMode": {"type": "string", "enum": ["enemy", "self", "none", "any"]},
+    "text": {"type": "string", "minLength": 1},
+    "tags": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "string", "minLength": 1}
+    },
+    "effects": {
+      "type": "object",
+      "properties": {
+        "damage": {"type": "integer", "minimum": 0},
+        "ward": {"type": "integer", "minimum": 0},
+        "draw": {"type": "integer"},
+        "overheatDelta": {"type": "integer"},
+        "memoryLeak": {"type": "integer", "minimum": 0},
+        "manaNextTurn": {"type": "integer", "minimum": 0},
+        "manaPerTurn": {"type": "integer", "minimum": 0},
+        "summonDaemon": {"type": "string", "enum": ["lightning", "frost", "wildfire"]},
+        "executeOldestDaemon": {"type": "boolean"},
+        "arcanaGain": {"type": "integer", "minimum": 0},
+        "lagEnemyTurns": {"type": "integer", "minimum": 0},
+        "lagPlayerTurns": {"type": "integer", "minimum": 0},
+        "daemonSlotsDelta": {"type": "integer"}
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

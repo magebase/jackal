@@ -1,0 +1,12 @@
+{
+  "id": "COMPILE_SHOCK",
+  "name": "Surge Orb",
+  "cardType": "attack",
+  "arcanaCost": 1,
+  "text": "Deal 5 damage and channel a Lightning Daemon.",
+  "tags": ["Attack", "Daemon"],
+  "effects": {
+    "damage": 5,
+    "summonDaemon": "lightning"
+  }
+}

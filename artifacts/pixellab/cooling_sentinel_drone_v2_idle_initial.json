@@ -1,0 +1,9 @@
+{
+  "status_code": 200,
+  "body": {
+    "usage": null,
+    "background_job_id": "8252958c-5d0d-4810-a37d-bcbdfc787f53",
+    "character_id": "2540c1ac-cecd-423c-b498-665491006eb8",
+    "status": "processing"
+  }
+}

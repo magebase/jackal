@@ -1,0 +1,10 @@
+{
+  "status_code": 200,
+  "body": {
+    "usage": null,
+    "background_job_id": "5a4a1e45-879f-497a-9a1f-2223c3493a68",
+    "status": "processing",
+    "enhanced_prompt": null,
+    "enhance_usage": null
+  }
+}

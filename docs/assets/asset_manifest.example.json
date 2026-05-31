@@ -1,0 +1,16 @@
+{
+  "assets": [
+    {
+      "asset_id": "cyber_knight_idle_south",
+      "source_interface": "mcp",
+      "source_tool_or_endpoint": "mcp_pixellab_get_character",
+      "prompt_or_description": "Cyber-Knight base idle",
+      "seed": 20260526,
+      "style": "retro_pixel_topdown",
+      "job_id": "job-placeholder",
+      "output_id": "output-placeholder",
+      "generated_at": "2026-05-26T00:00:00Z",
+      "usage": "player_class_cyber_knight"
+    }
+  ]
+}

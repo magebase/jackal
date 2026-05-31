@@ -1,0 +1,11 @@
+{
+  "id": "DAEMON_THROTTLE",
+  "name": "Veil Compression",
+  "cardType": "enchantment",
+  "arcanaCost": 1,
+  "text": "Compress active daemon slots by 1.",
+  "tags": ["Daemon", "Utility"],
+  "effects": {
+    "daemonSlotsDelta": -1
+  }
+}

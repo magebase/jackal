@@ -1,0 +1,8 @@
+{
+  "unlocks_by_tier": {
+    "1": ["BYTE_STRIKE", "FIREWALL", "EMP_STRIKE", "THERMAL_VENTING"],
+    "2": ["OVERCLOCKED_SWING", "MALICIOUS_SCRIPT", "PROXY_LAYER"],
+    "3": ["FUSION_REACTOR"],
+    "4": ["CoolingExhaust", "LogicProbe", "SubRoutineCore", "MirrorBrain", "TemporalScar", "OverloadedCore"]
+  }
+}

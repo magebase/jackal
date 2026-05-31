@@ -1,0 +1,1 @@
+{"id":"the_silence","name":"Arch-AI Godhead","hp":95,"mechanic":"remove_first_card","intentPattern":[{"type":"attack","amount":8},{"type":"guard","amount":8}],"tags":["boss"]}

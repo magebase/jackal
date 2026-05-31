@@ -1,0 +1,13 @@
+{
+  "id": "FUSION_REACTOR",
+  "name": "Ascended Protocol",
+  "cardType": "enchantment",
+  "arcanaCost": 2,
+  "targetMode": "none",
+  "text": "Persistent: +1 Bandwidth each turn. Gain 2 Overclock heat.",
+  "tags": ["Enchantment", "Overheat"],
+  "effects": {
+    "manaPerTurn": 1,
+    "overheatDelta": 2
+  }
+}

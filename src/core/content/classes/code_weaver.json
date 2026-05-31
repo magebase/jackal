@@ -1,0 +1,23 @@
+{
+  "id": "code_weaver",
+  "name": "Weaver",
+  "starter_shard_id": "LogicProbe",
+  "starter_deck": [
+    "WEAVER_NULL_THREAD",
+    "WEAVER_SPIKE_THREAD",
+    "WEAVER_SPIKE_THREAD",
+    "WEAVER_SPIKE_THREAD",
+    "WEAVER_SPIKE_THREAD",
+    "WEAVER_WEAVE_BARRIER",
+    "WEAVER_WEAVE_BARRIER",
+    "WEAVER_WEAVE_BARRIER",
+    "WEAVER_WEAVE_BARRIER",
+    "MALICIOUS_SCRIPT",
+    "PROXY_LAYER"
+  ],
+  "weighted_relic_pool": {
+    "LogicProbe": 12,
+    "MirrorBrain": 5,
+    "OverloadedCore": 3
+  }
+}

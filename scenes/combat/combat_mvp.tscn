@@ -1,0 +1,252 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://src/ui/combat_mvp_scene.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://scenes/combat/combat_target_area.tscn" id="2_target"]
+[ext_resource type="Script" path="res://src/ui/liquid_globe.gd" id="3_globe"]
+[ext_resource type="Texture2D" path="res://assets/sprites/placeholders/combat_background.svg" id="4_bg"]
+[ext_resource type="Texture2D" path="res://assets/sprites/placeholders/ui_icon_discard.svg" id="5_discard_icon"]
+[ext_resource type="Texture2D" path="res://assets/sprites/placeholders/ui_icon_end_turn.svg" id="6_end_icon"]
+[ext_resource type="Texture2D" path="res://assets/sprites/placeholders/ui_icon_back.svg" id="7_back_icon"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/pixellab_end_turn_crystal_hex.png" id="8_pixellab_end_turn"]
+[ext_resource type="Texture2D" path="res://assets/sprites/placeholders/map_icon_combat.svg" id="9_deck_icon"]
+
+[node name="CombatMvp" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.08, 0.09, 0.12, 1)
+
+[node name="BackgroundImage" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+texture = ExtResource("4_bg")
+expand_mode = 1
+stretch_mode = 6
+modulate = Color(1, 1, 1, 0.88)
+
+[node name="TopHud" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 24.0
+offset_top = 18.0
+offset_right = -24.0
+offset_bottom = 188.0
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 6
+
+[node name="TopHudRow" type="HBoxContainer" parent="TopHud"]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 0
+
+[node name="StatusPanel" type="PanelContainer" parent="TopHud/TopHudRow"]
+custom_minimum_size = Vector2(760, 170)
+size_flags_horizontal = 3
+
+[node name="StatusLabel" type="RichTextLabel" parent="TopHud/TopHudRow/StatusPanel"]
+unique_name_in_owner = true
+layout_mode = 2
+fit_content = true
+scroll_active = false
+bbcode_enabled = false
+text = "Status"
+
+[node name="HpGlobe" type="Control" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(170, 170)
+layout_mode = 1
+anchors_preset = 3
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 18.0
+offset_top = -194.0
+offset_right = 188.0
+offset_bottom = -24.0
+grow_vertical = 0
+script = ExtResource("3_globe")
+
+[node name="Battlefield" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 194.0
+offset_right = -8.0
+offset_bottom = -272.0
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="BattlefieldRow" type="HBoxContainer" parent="Battlefield"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="SelfTarget" parent="Battlefield/BattlefieldRow" instance=ExtResource("2_target")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(320, 460)
+
+[node name="CenterLane" type="VBoxContainer" parent="Battlefield/BattlefieldRow"]
+custom_minimum_size = Vector2(260, 220)
+size_flags_horizontal = 3
+alignment = 1
+theme_override_constants/separation = 16
+modulate = Color(1, 1, 1, 0)
+
+[node name="NoneTarget" parent="Battlefield/BattlefieldRow/CenterLane" instance=ExtResource("2_target")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(260, 220)
+modulate = Color(1, 1, 1, 0)
+
+[node name="EnemyTarget" parent="Battlefield/BattlefieldRow" instance=ExtResource("2_target")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(320, 460)
+
+[node name="HandArea" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 212.0
+offset_top = -260.0
+offset_right = -212.0
+offset_bottom = -12.0
+
+[node name="HandMargin" type="MarginContainer" parent="HandArea"]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 10
+
+[node name="HandVBox" type="VBoxContainer" parent="HandArea/HandMargin"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="InfoRow" type="HBoxContainer" parent="HandArea/HandMargin/HandVBox"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="DeckChip" type="HBoxContainer" parent="HandArea/HandMargin/HandVBox/InfoRow"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 4
+
+[node name="DeckIcon" type="TextureRect" parent="HandArea/HandMargin/HandVBox/InfoRow/DeckChip"]
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("9_deck_icon")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="DeckLabel" type="Label" parent="HandArea/HandMargin/HandVBox/InfoRow/DeckChip"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "0"
+
+[node name="DiscardChip" type="HBoxContainer" parent="HandArea/HandMargin/HandVBox/InfoRow"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 4
+
+[node name="DiscardChipIcon" type="TextureRect" parent="HandArea/HandMargin/HandVBox/InfoRow/DiscardChip"]
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("5_discard_icon")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="DiscardLabel" type="Label" parent="HandArea/HandMargin/HandVBox/InfoRow/DiscardChip"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "0"
+
+[node name="InfoSpacer" type="Control" parent="HandArea/HandMargin/HandVBox/InfoRow"]
+custom_minimum_size = Vector2(10, 0)
+size_flags_horizontal = 3
+
+[node name="DiscardTarget" parent="HandArea/HandMargin/HandVBox/InfoRow" instance=ExtResource("2_target")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(56, 56)
+
+[node name="DiscardIcon" type="TextureRect" parent="HandArea/HandMargin/HandVBox/InfoRow/DiscardTarget"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -18.0
+offset_top = -18.0
+offset_right = 18.0
+offset_bottom = 18.0
+mouse_filter = 2
+texture = ExtResource("5_discard_icon")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="EndTurnButton" type="Button" parent="HandArea/HandMargin/HandVBox/InfoRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(172, 66)
+text = "END TURN"
+expand_icon = true
+flat = true
+
+[node name="CrystalSprite" type="TextureRect" parent="HandArea/HandMargin/HandVBox/InfoRow/EndTurnButton"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -24.0
+offset_top = -24.0
+offset_right = 24.0
+offset_bottom = 24.0
+mouse_filter = 2
+texture = ExtResource("8_pixellab_end_turn")
+expand_mode = 1
+stretch_mode = 5
+modulate = Color(1, 1, 1, 0.98)
+
+[node name="BackButton" type="Button" parent="HandArea/HandMargin/HandVBox/InfoRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(56, 36)
+text = ""
+icon = ExtResource("7_back_icon")
+expand_icon = true
+flat = true
+
+[node name="RunMvpButton" type="Button" parent="HandArea/HandMargin/HandVBox/InfoRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(56, 36)
+text = "RUN"
+flat = true
+
+[node name="HandCenter" type="CenterContainer" parent="HandArea/HandMargin/HandVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="HandRow" type="Control" parent="HandArea/HandMargin/HandVBox/HandCenter"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(1260, 320)

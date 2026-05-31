@@ -1,0 +1,12 @@
+{
+  "id": "CYBER_CHROME_STRIKE",
+  "name": "Chrome Strike",
+  "cardType": "attack",
+  "arcanaCost": 1,
+  "targetMode": "enemy",
+  "text": "Breach one enemy for 6 damage.",
+  "tags": ["Strike", "Cybermystic"],
+  "effects": {
+    "damage": 6
+  }
+}

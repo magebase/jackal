@@ -1,0 +1,1 @@
+{"schema_version":1,"events":[{"seq":0,"event":"combat_started"},{"seq":1,"event":"trace_daemon_phase","phase":"daemon_execute","daemon_execute_damage":8,"daemon_execute_ward":0,"daemon_slots_max":4},{"seq":2,"event":"enemy_reaction_applied"}]}

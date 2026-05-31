@@ -1,0 +1,1 @@
+{"id":"the_null_parser","name":"Mainframe Gatekeeper","hp":100,"mechanic":"nullify_context","intentPattern":[{"type":"attack","amount":10}],"tags":["boss"]}

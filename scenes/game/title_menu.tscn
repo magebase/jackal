@@ -1,0 +1,120 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/ui/title_menu_scene.gd" id="1_script"]
+
+[node name="TitleMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="Center"]
+layout_mode = 2
+size_flags_horizontal = 4
+custom_minimum_size = Vector2(900, 620)
+
+[node name="TitleLabel" type="Label" parent="Center/VBox"]
+unique_name_in_owner = true
+text = "Data Center Descent"
+horizontal_alignment = 1
+
+[node name="SubtitleLabel" type="Label" parent="Center/VBox"]
+unique_name_in_owner = true
+text = "Prototype Menu"
+horizontal_alignment = 1
+
+[node name="CampaignPanel" type="PanelContainer" parent="Center/VBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="CampaignVBox" type="VBoxContainer" parent="Center/VBox/CampaignPanel"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 8
+
+[node name="CampaignHeader" type="Label" parent="Center/VBox/CampaignPanel/CampaignVBox"]
+layout_mode = 2
+text = "Campaign"
+horizontal_alignment = 1
+
+[node name="ClassRow" type="HBoxContainer" parent="Center/VBox/CampaignPanel/CampaignVBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+visible = false
+
+[node name="ClassLabel" type="Label" parent="Center/VBox/CampaignPanel/CampaignVBox/ClassRow"]
+layout_mode = 2
+text = "Class"
+
+[node name="ClassOptionButton" type="OptionButton" parent="Center/VBox/CampaignPanel/CampaignVBox/ClassRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="StartRunButton" type="Button" parent="Center/VBox"]
+unique_name_in_owner = true
+text = "Start New Run"
+
+[node name="SlotsHeader" type="Label" parent="Center/VBox/CampaignPanel/CampaignVBox"]
+layout_mode = 2
+text = "Save Slots"
+
+[node name="SlotsScroll" type="ScrollContainer" parent="Center/VBox/CampaignPanel/CampaignVBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+custom_minimum_size = Vector2(0, 300)
+
+[node name="SlotsListContainer" type="VBoxContainer" parent="Center/VBox/CampaignPanel/CampaignVBox/SlotsScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="PaginationRow" type="HBoxContainer" parent="Center/VBox/CampaignPanel/CampaignVBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="PrevPageButton" type="Button" parent="Center/VBox/CampaignPanel/CampaignVBox/PaginationRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Prev"
+
+[node name="PageLabel" type="Label" parent="Center/VBox/CampaignPanel/CampaignVBox/PaginationRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Page 1/1"
+
+[node name="NextPageButton" type="Button" parent="Center/VBox/CampaignPanel/CampaignVBox/PaginationRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Next"
+
+[node name="CombatMvpButton" type="Button" parent="Center/VBox"]
+unique_name_in_owner = true
+text = "Start Combat MVP"
+
+[node name="SummaryButton" type="Button" parent="Center/VBox"]
+unique_name_in_owner = true
+text = "Open Launch Summary"
+
+[node name="SettingsButton" type="Button" parent="Center/VBox"]
+unique_name_in_owner = true
+text = "Settings"
+
+[node name="QuitButton" type="Button" parent="Center/VBox"]
+unique_name_in_owner = true
+text = "Quit"

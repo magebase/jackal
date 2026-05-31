@@ -1,0 +1,14 @@
+{
+  "usage": {
+    "type": "usd",
+    "usd": 0.0
+  },
+  "id": "38bedf91-7430-491d-9f02-dec461d52e6a",
+  "status": "processing",
+  "created_at": "2026-05-30T09:30:34.763193+00:00",
+  "last_response": {
+    "status": "processing",
+    "progress": 0.30434782608695654,
+    "queue_position": 0
+  }
+}

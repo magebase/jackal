@@ -1,0 +1,8 @@
+{
+  "job_id": "aa819816-4a33-4d6a-804c-e25464da5008",
+  "frame_count_requested": 8,
+  "frames_written": 9,
+  "output_gif": "artifacts/pixellab/cooling_sentinel_drone_thermal_scan_anim_v2/cooling_sentinel_drone_thermal_scan_anim_v2.gif",
+  "action_used": "Cooling Sentinel Drone Thermal Scan, enemy turn: aperture open, core charge, scanner iris, horizontal thermal sweep, heatmap reveal cyan->amber->red, reticle lock on hotspot, pulse-confirm flash, recoil stance lock. VFX: scanline lattice, ping rings, contour overlay, hotspot flicker, scan-noise dithering, lock spark, settle motes. Alpha-safe edges, stable silhouette, FG/MG/BG separation.",
+  "prompt_source_file": "act-1/cooling-platforms.md"
+}

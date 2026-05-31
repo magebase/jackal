@@ -1,0 +1,12 @@
+{
+  "id": "SYS_ADMIN",
+  "name": "Wildcard Routine",
+  "cardType": "ward",
+  "arcanaCost": 1,
+  "text": "Execute oldest Daemon and gain 2 Bandwidth.",
+  "tags": ["Daemon", "Utility"],
+  "effects": {
+    "executeOldestDaemon": true,
+    "arcanaGain": 2
+  }
+}

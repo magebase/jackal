@@ -1,0 +1,12 @@
+{
+  "id": "LAG_SPIKE",
+  "name": "Signal Jam",
+  "cardType": "attack",
+  "arcanaCost": 1,
+  "text": "Deal 4 damage and freeze enemy intent for 2 turns.",
+  "tags": ["Attack", "Lag"],
+  "effects": {
+    "damage": 4,
+    "lagEnemyTurns": 2
+  }
+}

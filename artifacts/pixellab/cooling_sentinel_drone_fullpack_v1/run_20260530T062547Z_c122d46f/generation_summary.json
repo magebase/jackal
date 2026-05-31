@@ -1,0 +1,8 @@
+{
+  "generated": [
+    "artifacts/pixellab/cooling_sentinel_drone_fullpack_v1/run_20260530T062547Z_c122d46f/cooling_sentinel_idle_sprite.png"
+  ],
+  "errors": [
+    "core animation failed: cooling_sentinel_idle_anim :: poll timeout"
+  ]
+}

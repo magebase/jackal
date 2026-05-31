@@ -1,0 +1,13 @@
+{
+  "id": "THERMAL_VENTING",
+  "name": "Reboot Shield",
+  "cardType": "ward",
+  "arcanaCost": 1,
+  "targetMode": "self",
+  "text": "Gain 6 Firewall and vent 4 Overclock heat.",
+  "tags": ["Ward", "Overheat"],
+  "effects": {
+    "ward": 6,
+    "overheatDelta": -4
+  }
+}

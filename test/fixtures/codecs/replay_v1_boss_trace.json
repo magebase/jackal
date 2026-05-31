@@ -1,0 +1,1 @@
+{"schema_version":1,"events":[{"seq":0,"event":"combat_started"},{"seq":1,"event":"encounter_started","active_boss_id":"the_reflector"},{"seq":2,"event":"trace_boss_hook","hook":"pre_resolve","boss_phase":1},{"seq":3,"event":"trace_boss_phase","boss_phase":2,"phase":"the_reflector"},{"seq":4,"event":"enemy_reaction_applied"}]}

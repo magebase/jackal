@@ -1,0 +1,252 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://src/ui/prototype_run_scene.gd" id="1_script"]
+[ext_resource type="Shader" path="res://src/ui/shaders/vignette_overlay.gdshader" id="3_vignette"]
+[ext_resource type="Script" path="res://src/ui/circuit_map_backdrop.gd" id="4_circuit"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_r4d7u"]
+shader = ExtResource("3_vignette")
+
+[node name="PrototypeRun" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.04, 0.04, 0.09, 1)
+
+[node name="MapViewport" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 13
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = 100.0
+offset_right = -460.0
+offset_bottom = -24.0
+
+[node name="MapScroll" type="ScrollContainer" parent="MapViewport"]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="MapCanvas" type="Control" parent="MapViewport/MapScroll"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(920, 2600)
+layout_mode = 2
+
+[node name="CircuitBackdrop" type="Control" parent="MapViewport/MapScroll/MapCanvas"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("4_circuit")
+
+[node name="MapOverlay" type="Control" parent="MapViewport/MapScroll/MapCanvas"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="MapVignette" type="ColorRect" parent="MapViewport"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+material = SubResource("ShaderMaterial_r4d7u")
+color = Color(1, 1, 1, 1)
+
+[node name="HeaderPanel" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 24.0
+offset_top = 20.0
+offset_right = -24.0
+offset_bottom = 84.0
+
+[node name="HeaderLabel" type="Label" parent="HeaderPanel"]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+text = "Prototype Run"
+
+[node name="SidePanel" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 9
+anchor_left = 1.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -420.0
+offset_top = 100.0
+offset_right = -24.0
+offset_bottom = -24.0
+
+[node name="SideMargin" type="MarginContainer" parent="SidePanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 14
+
+[node name="SideVBox" type="VBoxContainer" parent="SidePanel/SideMargin"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="ClassButtons" type="HBoxContainer" parent="SidePanel/SideMargin/SideVBox"]
+layout_mode = 2
+
+[node name="CyberKnightButton" type="Button" parent="SidePanel/SideMargin/SideVBox/ClassButtons"]
+unique_name_in_owner = true
+text = "Cybermystic"
+
+[node name="CodeWeaverButton" type="Button" parent="SidePanel/SideMargin/SideVBox/ClassButtons"]
+unique_name_in_owner = true
+text = "Weaver"
+
+[node name="ArcanumButton" type="Button" parent="SidePanel/SideMargin/SideVBox/ClassButtons"]
+unique_name_in_owner = true
+text = "Arcanum"
+
+[node name="NetweaverButton" type="Button" parent="SidePanel/SideMargin/SideVBox/ClassButtons"]
+unique_name_in_owner = true
+text = "Netweaver"
+
+[node name="ActionButtons" type="HBoxContainer" parent="SidePanel/SideMargin/SideVBox"]
+layout_mode = 2
+
+[node name="CompleteNodeButton" type="Button" parent="SidePanel/SideMargin/SideVBox/ActionButtons"]
+unique_name_in_owner = true
+text = "Resolve"
+
+[node name="CombatMvpNavButton" type="Button" parent="SidePanel/SideMargin/SideVBox/ActionButtons"]
+unique_name_in_owner = true
+text = "Combat"
+
+[node name="LaunchSummaryButton" type="Button" parent="SidePanel/SideMargin/SideVBox/ActionButtons"]
+unique_name_in_owner = true
+text = "Summary"
+
+[node name="UtilityButtons" type="HBoxContainer" parent="SidePanel/SideMargin/SideVBox"]
+layout_mode = 2
+
+[node name="OnboardingButton" type="Button" parent="SidePanel/SideMargin/SideVBox/UtilityButtons"]
+unique_name_in_owner = true
+text = "Onboard"
+
+[node name="UnlockButton" type="Button" parent="SidePanel/SideMargin/SideVBox/UtilityButtons"]
+unique_name_in_owner = true
+text = "Unlock"
+
+[node name="SpritesRow" type="HBoxContainer" parent="SidePanel/SideMargin/SideVBox"]
+layout_mode = 2
+
+[node name="PlayerSprite" type="TextureRect" parent="SidePanel/SideMargin/SideVBox/SpritesRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(88, 88)
+expand_mode = 1
+stretch_mode = 5
+
+[node name="EnemyContainer" type="HBoxContainer" parent="SidePanel/SideMargin/SideVBox/SpritesRow"]
+unique_name_in_owner = true
+
+[node name="NodeLabel" type="Label" parent="SidePanel/SideMargin/SideVBox"]
+unique_name_in_owner = true
+text = "Current Node:"
+
+[node name="NextNodesContainer" type="VBoxContainer" parent="SidePanel/SideMargin/SideVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="RunLabel" type="RichTextLabel" parent="SidePanel/SideMargin/SideVBox"]
+unique_name_in_owner = true
+fit_content = true
+scroll_active = false
+bbcode_enabled = false
+text = ""
+
+[node name="ResultLabel" type="RichTextLabel" parent="SidePanel/SideMargin/SideVBox"]
+unique_name_in_owner = true
+fit_content = true
+scroll_active = true
+bbcode_enabled = false
+size_flags_vertical = 3
+text = ""
+
+[node name="NodeScreen" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -280.0
+offset_top = -180.0
+offset_right = 280.0
+offset_bottom = 180.0
+
+[node name="NodeScreenMargin" type="MarginContainer" parent="NodeScreen"]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 14
+
+[node name="NodeScreenVBox" type="VBoxContainer" parent="NodeScreen/NodeScreenMargin"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="NodeScreenTitle" type="Label" parent="NodeScreen/NodeScreenMargin/NodeScreenVBox"]
+unique_name_in_owner = true
+text = "Node"
+
+[node name="NodeScreenBody" type="RichTextLabel" parent="NodeScreen/NodeScreenMargin/NodeScreenVBox"]
+unique_name_in_owner = true
+fit_content = true
+scroll_active = true
+custom_minimum_size = Vector2(520, 170)
+bbcode_enabled = false
+text = ""
+
+[node name="NodeScreenButtons" type="HBoxContainer" parent="NodeScreen/NodeScreenMargin/NodeScreenVBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="NodePrimaryButton" type="Button" parent="NodeScreen/NodeScreenMargin/NodeScreenVBox/NodeScreenButtons"]
+unique_name_in_owner = true
+text = "Primary"
+
+[node name="NodeSecondaryButton" type="Button" parent="NodeScreen/NodeScreenMargin/NodeScreenVBox/NodeScreenButtons"]
+unique_name_in_owner = true
+text = "Secondary"
+
+[node name="NodeCompleteButton" type="Button" parent="NodeScreen/NodeScreenMargin/NodeScreenVBox/NodeScreenButtons"]
+unique_name_in_owner = true
+text = "Complete Node"
+
+[node name="NodeCloseButton" type="Button" parent="NodeScreen/NodeScreenMargin/NodeScreenVBox/NodeScreenButtons"]
+unique_name_in_owner = true
+text = "Close"

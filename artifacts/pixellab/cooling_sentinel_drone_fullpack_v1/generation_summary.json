@@ -1,0 +1,66 @@
+{
+  "generated": [
+    "artifacts/pixellab/cooling_sentinel_drone_fullpack_v1/cooling_sentinel_idle_sprite.png",
+    {
+      "file": "artifacts/pixellab/cooling_sentinel_drone_fullpack_v1/cooling_sentinel_idle_anim.gif",
+      "frames": 17
+    },
+    {
+      "file": "artifacts/pixellab/cooling_sentinel_drone_fullpack_v1/cooling_sentinel_hit_anim.gif",
+      "frames": 17
+    },
+    {
+      "file": "artifacts/pixellab/cooling_sentinel_drone_fullpack_v1/cooling_sentinel_death_anim.gif",
+      "frames": 17
+    },
+    {
+      "file": "artifacts/pixellab/cooling_sentinel_drone_fullpack_v1/thermal_scan_character_anim.gif",
+      "frames": 17
+    },
+    {
+      "file": "artifacts/pixellab/cooling_sentinel_drone_fullpack_v1/coolant_burst_character_anim.gif",
+      "frames": 17
+    },
+    {
+      "file": "artifacts/pixellab/cooling_sentinel_drone_fullpack_v1/rotating_shutters_character_anim.gif",
+      "frames": 17
+    },
+    "artifacts/pixellab/cooling_sentinel_drone_fullpack_v1/cooling_sentinel_idle_sprite.png",
+    {
+      "file": "artifacts/pixellab/cooling_sentinel_drone_fullpack_v1/cooling_sentinel_idle_anim.gif",
+      "frames": 17
+    },
+    {
+      "file": "artifacts/pixellab/cooling_sentinel_drone_fullpack_v1/cooling_sentinel_hit_anim.gif",
+      "frames": 17
+    },
+    {
+      "file": "artifacts/pixellab/cooling_sentinel_drone_fullpack_v1/cooling_sentinel_death_anim.gif",
+      "frames": 17
+    },
+    {
+      "file": "artifacts/pixellab/cooling_sentinel_drone_fullpack_v1/thermal_scan_character_anim.gif",
+      "frames": 17
+    },
+    {
+      "file": "artifacts/pixellab/cooling_sentinel_drone_fullpack_v1/coolant_burst_character_anim.gif",
+      "frames": 17
+    },
+    {
+      "file": "artifacts/pixellab/cooling_sentinel_drone_fullpack_v1/rotating_shutters_character_anim.gif",
+      "frames": 17
+    },
+    {
+      "file": "artifacts/pixellab/cooling_sentinel_drone_fullpack_v1/pressure_leak_character_anim.gif",
+      "frames": 17
+    },
+    {
+      "file": "artifacts/pixellab/cooling_sentinel_drone_fullpack_v1/emergency_venting_character_anim.gif",
+      "frames": 17
+    },
+    {
+      "file": "artifacts/pixellab/cooling_sentinel_drone_fullpack_v1/reboot_protocol_character_anim.gif",
+      "frames": 17
+    }
+  ]
+}

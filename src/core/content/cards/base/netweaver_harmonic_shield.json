@@ -1,0 +1,12 @@
+{
+  "id": "NETWEAVER_HARMONIC_SHIELD",
+  "name": "Harmonic Shield",
+  "cardType": "ward",
+  "arcanaCost": 1,
+  "targetMode": "self",
+  "text": "Gain 5 Harmonic Firewall.",
+  "tags": ["Ward", "Netweaver"],
+  "effects": {
+    "ward": 5
+  }
+}

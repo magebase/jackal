@@ -1,0 +1,12 @@
+{
+  "id": "OVERCLOCKED_SWING",
+  "name": "Fury Overload",
+  "cardType": "attack",
+  "arcanaCost": 1,
+  "text": "Deal 12 damage. Gain 3 Overclock heat.",
+  "tags": ["Attack", "Overheat"],
+  "effects": {
+    "damage": 12,
+    "overheatDelta": 3
+  }
+}

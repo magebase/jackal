@@ -1,0 +1,182 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-05-27T03:10:41.789540+00:00",
+  "entry_count": 35,
+  "entries": [
+    {
+      "path": "docs/schemas/boss.schema.json",
+      "size": 910,
+      "sha256": "366bab3c9965b4058d852fb21f9bf98e4ef38710c767450bcb400c923d546f98"
+    },
+    {
+      "path": "docs/schemas/card.schema.json",
+      "size": 1611,
+      "sha256": "6afecf872b756cf7171d586342cb23e1a4ccd2bd4f5a6119dc50be4421e54a80"
+    },
+    {
+      "path": "docs/schemas/enemy.schema.json",
+      "size": 848,
+      "sha256": "46515e63594018fffc31a8626c5dc76f3b634da1bbbfb523bc246d07f6ac9806"
+    },
+    {
+      "path": "icon.svg",
+      "size": 995,
+      "sha256": "6c80384360a5b269d1054bfb27241258154e2cc8167c522016fdc1820e84e0f8"
+    },
+    {
+      "path": "project.godot",
+      "size": 741,
+      "sha256": "90d74a329692f4524f6086aea279adc07e064be4ea2ac3f644a3d5ad42deebfd"
+    },
+    {
+      "path": "src/core/content/bosses/the_null_parser.json",
+      "size": 152,
+      "sha256": "6d83255464e7ae5b581e710da537766974ea8cf781d92781ab1c6a619edaa14a"
+    },
+    {
+      "path": "src/core/content/bosses/the_reflector.json",
+      "size": 156,
+      "sha256": "1a93bf521a86ea16d25f5d93e9689f7fa49bf61efccc8f23d751bf43a2b87e83"
+    },
+    {
+      "path": "src/core/content/bosses/the_silence.json",
+      "size": 172,
+      "sha256": "00c5ff4bfa3cd03c8dfa9cbde0bdd0e1b01d6ad1ce2698cc7666f1a759e22c11"
+    },
+    {
+      "path": "src/core/content/cards/base/byte_strike.json",
+      "size": 217,
+      "sha256": "bd7af191899b97b5864147c6c527107d16672a80115c70437168d14a0d8dbf8a"
+    },
+    {
+      "path": "src/core/content/cards/base/compile_shock.json",
+      "size": 199,
+      "sha256": "1a764c31f2a38afadb9ed920f970d69ba2f261707847e446f23adca898c803ce"
+    },
+    {
+      "path": "src/core/content/cards/base/daemon_throttle.json",
+      "size": 187,
+      "sha256": "15d8e6ea9d8b799a09aac3ce0e3511566e04b6d839acfe1de8bd0b332c30ec3e"
+    },
+    {
+      "path": "src/core/content/cards/base/daemon_uplink.json",
+      "size": 182,
+      "sha256": "0ffbd116590f2e397251521355b0423f639e9957872e93f5e92eaa6757e5001c"
+    },
+    {
+      "path": "src/core/content/cards/base/emp_strike.json",
+      "size": 225,
+      "sha256": "4588e720f4b12e757c7038a67039a1a1f2b2443a0c519ba357dd997e90007ef6"
+    },
+    {
+      "path": "src/core/content/cards/base/firewall.json",
+      "size": 190,
+      "sha256": "7c3bcf24e845b6c4cb290b191acd77a8b0e886057f8be75b5a15baed99f061dd"
+    },
+    {
+      "path": "src/core/content/cards/base/fusion_reactor.json",
+      "size": 290,
+      "sha256": "246b8645a6a6d14b248cb235a6ec5dc1e9baa9725271a15dbd9a29e86a810c77"
+    },
+    {
+      "path": "src/core/content/cards/base/lag_spike.json",
+      "size": 179,
+      "sha256": "c7f1db5db689194107330a42ed79ed158e8fb41a555d1aecfa51675845da68f5"
+    },
+    {
+      "path": "src/core/content/cards/base/malicious_script.json",
+      "size": 197,
+      "sha256": "aeb55ca089b243e09baebeee01b8b7749de134651a33c42c16ddc73d178fa193"
+    },
+    {
+      "path": "src/core/content/cards/base/overclocked_swing.json",
+      "size": 201,
+      "sha256": "f3730a29649965a6b9e525d5906cf6d4689bb2257f90cfd0529b956f15820cc1"
+    },
+    {
+      "path": "src/core/content/cards/base/proxy_layer.json",
+      "size": 180,
+      "sha256": "69a1d9941179bb9d0844aec7e4f4fe2ab10c1f239a23f24c28240461cf21fe58"
+    },
+    {
+      "path": "src/core/content/cards/base/sys_admin.json",
+      "size": 194,
+      "sha256": "32e32a218802fec661e2e6a258127c155d62b1c57cb95b31b2d0721a1d39a370"
+    },
+    {
+      "path": "src/core/content/cards/base/thermal_venting.json",
+      "size": 266,
+      "sha256": "ca96d62ab126d0c4e830596aac35a54cfbea68979a4c3a6471958881e1c87c63"
+    },
+    {
+      "path": "src/core/content/classes/arcanum_programmer.json",
+      "size": 431,
+      "sha256": "2baf17d3466eb64d61b2787f81d1d86eb2c0561e2d650ac384bc518db5d5fdc5"
+    },
+    {
+      "path": "src/core/content/classes/code_weaver.json",
+      "size": 411,
+      "sha256": "a548b8f4ff3be68c319ea9da3a40469b253c5f1fcdc7adb5a121242d501e200e"
+    },
+    {
+      "path": "src/core/content/classes/cyber_knight.json",
+      "size": 424,
+      "sha256": "6763e019309436973392c9611796d83ec1e50122614f2b8ba4f685d7dfbf827c"
+    },
+    {
+      "path": "src/core/content/enemies/arc_hound.json",
+      "size": 139,
+      "sha256": "f6ebe6035eb128f542b1c6ceb49421c109af6cfad064e9a4add620c1fb8059a8"
+    },
+    {
+      "path": "src/core/content/enemies/bone_lancer.json",
+      "size": 114,
+      "sha256": "08af24732f42fcf61e24a4015ce30c31a247c544ef2fd726c8bae53a7c8cc6a0"
+    },
+    {
+      "path": "src/core/content/enemies/goblin_raider.json",
+      "size": 118,
+      "sha256": "b8b165e12a9c619ece63bbf6e7cacddc5990638a3aadbd224b5546a4321fa32c"
+    },
+    {
+      "path": "src/core/content/enemies/grave_scribe.json",
+      "size": 145,
+      "sha256": "c83dfe8e71052e045fb2b08487973c98e50e575b706931c0f21e53ee687c8a7c"
+    },
+    {
+      "path": "src/core/content/enemies/hex_archer.json",
+      "size": 141,
+      "sha256": "87de1c0b6cbacc64722165d18f6a480a126ae86b703d7b065a5dbbde8035f9c2"
+    },
+    {
+      "path": "src/core/content/enemies/rune_berserker.json",
+      "size": 120,
+      "sha256": "c1fe85980849be5e093d7c1ffc0a3aa81be6290627732a0132421f8894759324"
+    },
+    {
+      "path": "src/core/content/enemies/shield_wisp.json",
+      "size": 142,
+      "sha256": "dafa59b9daa89edd13c96d2c7a11f2686267e00d57cb152ce56105259f637e26"
+    },
+    {
+      "path": "src/core/content/enemies/slime_oracle.json",
+      "size": 144,
+      "sha256": "d24942d96a356c4e96fa24f0dd9794f19699596d4986a3be3e9de846c8ec3302"
+    },
+    {
+      "path": "src/core/content/enemies/steel_templar.json",
+      "size": 146,
+      "sha256": "53dff240da8e39f0c245d439fb6b4fd0121b9c9c75ca6e976b71d33afac52698"
+    },
+    {
+      "path": "src/core/content/enemies/void_mantis.json",
+      "size": 114,
+      "sha256": "f9c1322c967ebaef5440990cb67a1fbd76f5979e390b86bd962647d6a805bd96"
+    },
+    {
+      "path": "src/core/content/progression/unlocks.json",
+      "size": 307,
+      "sha256": "5d4f328504cfdb959d761e4e744bb2d1e6b72d1fce89b255b3e4e9ccc81a8291"
+    }
+  ]
+}

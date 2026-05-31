@@ -1,0 +1,88 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://src/ui/card_target_area.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/placeholders/map_icon_elite.svg" id="2_armor_icon"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/pixellab_ambient_glyph.png" id="3_hp_icon"]
+
+[node name="CardTargetArea" type="PanelContainer"]
+custom_minimum_size = Vector2(280, 420)
+script = ExtResource("1_script")
+
+[node name="VBox" type="VBoxContainer" parent="."]
+layout_mode = 2
+offset_left = 8.0
+offset_top = 6.0
+offset_right = 8.0
+offset_bottom = 6.0
+theme_override_constants/separation = 6
+
+[node name="TitleLabel" type="Label" parent="VBox"]
+text = "Target"
+horizontal_alignment = 1
+
+[node name="Sprite" type="TextureRect" parent="VBox"]
+custom_minimum_size = Vector2(240, 240)
+size_flags_vertical = 3
+expand_mode = 1
+stretch_mode = 5
+
+[node name="HpLabel" type="Label" parent="VBox"]
+text = "HP"
+horizontal_alignment = 1
+
+[node name="HpRow" type="HBoxContainer" parent="VBox"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 6
+
+[node name="HpIcon" type="TextureRect" parent="VBox/HpRow"]
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("3_hp_icon")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="HpChipLabel" type="Label" parent="VBox/HpRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "0/0"
+
+[node name="HpBarWrap" type="MarginContainer" parent="VBox"]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_right = 10
+
+[node name="HpBar" type="ProgressBar" parent="VBox/HpBarWrap"]
+layout_mode = 2
+max_value = 100.0
+value = 100.0
+show_percentage = false
+
+[node name="HpValueLabel" type="Label" parent="VBox/HpBarWrap/HpBar"]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 2.0
+horizontal_alignment = 1
+vertical_alignment = 1
+text = "0"
+
+[node name="ArmorRow" type="HBoxContainer" parent="VBox"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 6
+
+[node name="ArmorIcon" type="TextureRect" parent="VBox/ArmorRow"]
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("2_armor_icon")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ArmorLabel" type="Label" parent="VBox/ArmorRow"]
+layout_mode = 2
+text = "0"
+

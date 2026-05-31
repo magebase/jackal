@@ -1,0 +1,6 @@
+jsonschema==4.22.0
+hypothesis>=6.103.0
+jsonschema>=4.22.0
+pixellab>=0.1.0
+pytest>=8.2.0
+requests>=2.32.0

@@ -1,0 +1,30 @@
+{
+  "CoolingExhaust": {
+    "name": "Burning Chrome",
+    "description": "Nanite lattice restores 6 integrity after each encounter."
+  },
+  "LogicProbe": {
+    "name": "Ring of the Spider",
+    "description": "Draw 2 additional threads at combat start."
+  },
+  "SubRoutineCore": {
+    "name": "Cracked Core",
+    "description": "Channel a Lightning Daemon when combat initializes."
+  },
+  "VeilAnchor": {
+    "name": "Veil Anchor",
+    "description": "Stabilizes stance shifts and grants a minor defensive pulse."
+  },
+  "MirrorBrain": {
+    "name": "Mirror Brain",
+    "description": "Echoes card-line grammar and reflects post-cast optimization."
+  },
+  "TemporalScar": {
+    "name": "Temporal Scar",
+    "description": "Minor foresight distortion that reshapes cast timing windows."
+  },
+  "OverloadedCore": {
+    "name": "Overloaded Core",
+    "description": "Dangerous overclock manifold that amplifies throughput."
+  }
+}

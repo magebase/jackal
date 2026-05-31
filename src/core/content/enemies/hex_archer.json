@@ -1,0 +1,1 @@
+{"id":"hex_archer","name":"Cipher Archer","hp":21,"intentPattern":[{"type":"attack","amount":4},{"type":"attack","amount":4}],"tags":["basic"]}

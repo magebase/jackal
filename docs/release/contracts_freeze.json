@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-05-27T03:12:05.494449+00:00",
+  "entries": [
+    {
+      "path": "src/core/combat/replay_codec.gd",
+      "sha256": "1a01564d7ddeda96c6ba591c2a1d9a3e7d0d2102848cb00c3bd90b3e5e06f679",
+      "schema_version": 1
+    },
+    {
+      "path": "src/core/combat/combat_snapshot_codec.gd",
+      "sha256": "7333b0a6d3dcf74e53943dfd3629e711ec5fb0462744e95e10fbc2fc2fe35e98",
+      "schema_version": 1
+    },
+    {
+      "path": "src/game/run_save_codec.gd",
+      "sha256": "d7e1157e1c33c0aeee31b0d7228ba138220db5b6abfff43b33f815f12a744dd3",
+      "schema_version": 1
+    },
+    {
+      "path": "docs/schemas/card.schema.json",
+      "sha256": "6afecf872b756cf7171d586342cb23e1a4ccd2bd4f5a6119dc50be4421e54a80",
+      "schema_version": null
+    },
+    {
+      "path": "docs/schemas/enemy.schema.json",
+      "sha256": "46515e63594018fffc31a8626c5dc76f3b634da1bbbfb523bc246d07f6ac9806",
+      "schema_version": null
+    },
+    {
+      "path": "docs/schemas/boss.schema.json",
+      "sha256": "366bab3c9965b4058d852fb21f9bf98e4ef38710c767450bcb400c923d546f98",
+      "schema_version": null
+    }
+  ]
+}

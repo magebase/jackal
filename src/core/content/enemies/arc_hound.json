@@ -1,0 +1,1 @@
+{"id":"arc_hound","name":"Pulse Hound","hp":20,"intentPattern":[{"type":"attack","amount":3},{"type":"charge","amount":0}],"tags":["basic"]}
