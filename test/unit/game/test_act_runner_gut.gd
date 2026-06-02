@@ -4,7 +4,7 @@ const ActRunner = preload("res://src/game/act_runner.gd")
 
 func test_act_runner_reaches_boss_and_serializes_run() -> void:
 	var runner := ActRunner.new()
-	var result := runner.play_act_for_class(123, "code_weaver")
+	var result := runner.play_act_for_class(123, "ghostwire")
 
 	assert_true(result.get("ok", false), "Act run should succeed")
 	assert_true(result.get("trace", []).size() > 0, "Act trace should not be empty")

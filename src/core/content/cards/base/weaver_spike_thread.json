@@ -5,7 +5,7 @@
   "arcanaCost": 1,
   "targetMode": "enemy",
   "text": "Thread-cut one enemy for 6 damage.",
-  "tags": ["Strike", "Weaver"],
+  "tags": ["Strike", "Ghostwire"],
   "effects": {
     "damage": 6
   }

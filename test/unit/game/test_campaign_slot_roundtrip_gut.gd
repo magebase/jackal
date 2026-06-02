@@ -16,7 +16,7 @@ func test_runtime_session_roundtrip_via_slot_persistence() -> void:
 	var slot_service := RunSlotServiceScript.new()
 	var service_a := PrototypeRunServiceScript.new()
 
-	var start_out: Dictionary = service_a.start_run("cyber_knight", 424242)
+	var start_out: Dictionary = service_a.start_run("chrome", 424242)
 	assert_true(bool(start_out.get("ok", false)), "run should start")
 
 	var entered: Dictionary = service_a.enter_current_node()
@@ -27,7 +27,7 @@ func test_runtime_session_roundtrip_via_slot_persistence() -> void:
 	var state_after_complete: Dictionary = service_a.build_state()
 	var runtime_session: Dictionary = service_a.export_runtime_session()
 	var metadata := {
-		"class_id": "cyber_knight",
+		"class_id": "chrome",
 		"floors_cleared": int((state_after_complete.get("run", {}) as Dictionary).get("visited_node_ids", []).size()),
 		"crypto_dust": int((state_after_complete.get("run", {}) as Dictionary).get("crypto_dust", 0)),
 		"current_node_id": str((state_after_complete.get("run", {}) as Dictionary).get("current_node_id", ""))

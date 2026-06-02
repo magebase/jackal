@@ -5,7 +5,7 @@
   "arcanaCost": 1,
   "targetMode": "enemy",
   "text": "Deal 4 damage and freeze enemy intent for 2 turns.",
-  "tags": ["Attack", "Lag", "Cybermystic"],
+  "tags": ["Attack", "Lag", "Chrome"],
   "effects": {
     "damage": 4,
     "lagEnemyTurns": 2

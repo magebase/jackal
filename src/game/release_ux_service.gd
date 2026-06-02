@@ -66,6 +66,33 @@ func get_unlock_description(unlock_id: String) -> String:
 	return ""
 
 
+func get_relic_metadata(unlock_id: String) -> Dictionary:
+	_ensure_relic_catalog_loaded()
+	if _relic_catalog.has(unlock_id):
+		return (_relic_catalog[unlock_id] as Dictionary).duplicate(true)
+	return {}
+
+
+func get_relic_tier(unlock_id: String) -> String:
+	var metadata := get_relic_metadata(unlock_id)
+	return str(metadata.get("tier", "common"))
+
+
+func get_relic_effect_summary(unlock_id: String) -> String:
+	var metadata := get_relic_metadata(unlock_id)
+	return str(metadata.get("effect_summary", ""))
+
+
+func get_relic_icon_path(unlock_id: String) -> String:
+	var metadata := get_relic_metadata(unlock_id)
+	return str(metadata.get("icon_path", ""))
+
+
+func get_relic_class_scope(unlock_id: String) -> String:
+	var metadata := get_relic_metadata(unlock_id)
+	return str(metadata.get("class_scope", "all"))
+
+
 func _ensure_relic_catalog_loaded() -> void:
 	if _relic_catalog_loaded:
 		return

@@ -1,0 +1,23 @@
+{
+  "id": "chrome",
+  "name": "Chrome",
+  "starter_shard_id": "CoolingExhaust",
+  "starter_deck": [
+    "CYBER_SIGNAL_JAM",
+    "CYBER_CHROME_STRIKE",
+    "CYBER_CHROME_STRIKE",
+    "CYBER_CHROME_STRIKE",
+    "CYBER_CHROME_STRIKE",
+    "CYBER_HARMONIC_FIREWALL",
+    "CYBER_HARMONIC_FIREWALL",
+    "CYBER_HARMONIC_FIREWALL",
+    "CYBER_HARMONIC_FIREWALL",
+    "OVERCLOCKED_SWING",
+    "THERMAL_VENTING"
+  ],
+  "weighted_relic_pool": {
+    "CoolingExhaust": 12,
+    "MirrorBrain": 4,
+    "TemporalScar": 3
+  }
+}

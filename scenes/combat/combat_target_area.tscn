@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/ui/pixellab_ambient_glyph.png" id="3_hp_icon"]
 
 [node name="CardTargetArea" type="PanelContainer"]
-custom_minimum_size = Vector2(280, 420)
+custom_minimum_size = Vector2(140, 210)
 script = ExtResource("1_script")
 
 [node name="VBox" type="VBoxContainer" parent="."]
@@ -21,7 +21,7 @@ text = "Target"
 horizontal_alignment = 1
 
 [node name="Sprite" type="TextureRect" parent="VBox"]
-custom_minimum_size = Vector2(240, 240)
+custom_minimum_size = Vector2(120, 120)
 size_flags_vertical = 3
 expand_mode = 1
 stretch_mode = 5

@@ -1,0 +1,45 @@
+# Ghost Swipe
+
+- class_slug: ghostwire-threadblade
+- card_id: GHOST_018
+- card_type: attack
+- rarity: common
+- target_mode: enemy
+
+## Card Data (Candidate JSON)
+
+```json
+{
+  "id": "GHOST_018",
+  "name": "Ghost Swipe",
+  "cardType": "attack",
+  "arcanaCost": 1,
+  "rarity": "common",
+  "targetMode": "enemy",
+  "text": "Deal 6 damage. Apply 1 intent lag.",
+  "tags": [
+    "Attack",
+    "Ghostwire",
+    "Common",
+    "Lag"
+  ],
+  "effects": {
+    "damage": 6,
+    "lagEnemyTurns": 1
+  }
+}
+```
+
+## Card Presentation Prompt Block
+
+- Card illustration prompt: `pixel art, 128x128, low detail, game card art sprite, cyberpunk cybermystic, transparent background, high readability, no text, Ghostwire Threadblade Ghost Swipe illustration, behavior cue: Deal 6 damage. Apply 1 intent lag., Palette: #070B12 #121B2D #B66CFF #FF54D8 #33E8FF #F2FAFF Style DNA: ACT1_CYBERMYSTIC_SHARED_V3; lock shared silhouette grammar, shared palette discipline, shared lighting model, shared pixel-cluster dithering cadence, shared outline thickness, and shared readability framing. Detail Density: TRIPLE; include primary form callouts, secondary material layering notes, tertiary FX/compositing notes, timing-beat hierarchy, and explicit foreground/midground/background separation constraints. Detail Expansion B: include shape-grammar anchors and frame-to-frame continuity constraints to prevent identity drift under motion.`
+- Card illustration endpoint args: `POST /v2/create-image-pixen` with `{description:<prompt>, detail:"highly detailed", image_size:{width:128,height:128}, view:"side", direction:"south-west", outline:"single color black outline", no_background:true, seed:0}`.
+- Card effect prompt template (animation descriptor only; do not generate standalone effect sprite): `pixel art, 64x64, low detail, game UI sprite, cyberpunk cybermystic, transparent background, high readability, no text, Ghostwire Threadblade <CARD_NAME> effect, behavior cue: Deal 6 damage. Apply 1 intent lag., Palette: #070B12 #121B2D #B66CFF #FF54D8 #33E8FF #F2FAFF Style DNA: ACT1_CYBERMYSTIC_SHARED_V3; lock shared silhouette grammar, shared palette discipline, shared lighting model, shared pixel-cluster dithering cadence, shared outline thickness, and shared readability framing. Detail Density: TRIPLE; include primary form callouts, secondary material layering notes, tertiary FX/compositing notes, timing-beat hierarchy, and explicit foreground/midground/background separation constraints. Detail Expansion B: include shape-grammar anchors and frame-to-frame continuity constraints to prevent identity drift under motion.`
+- Card effect animation prompt template: `animate Ghostwire Threadblade <CARD_NAME> over-target composite with clear startup, directional burst, contact beat, recoil snap, and short settle. Hold key poses for readable timing transitions. Style DNA: ACT1_CYBERMYSTIC_SHARED_V3; lock shared silhouette grammar, shared palette discipline, shared lighting model, shared pixel-cluster dithering cadence, shared outline thickness, and shared readability framing. Detail Density: TRIPLE; include primary form callouts, secondary material layering notes, tertiary FX/compositing notes, timing-beat hierarchy, and explicit foreground/midground/background separation constraints.` VFX: card-colored impact flash, directional streak/smear, localized energy bloom, and readable settle embers matched to palette.
+- Card SFX found/query set: `thread slice, spectral cut, glitch pulse, phase whoosh, trap snap`.
+
+## Ability Execution Prompt Block
+
+- Character action animation prompt: `animate Ghostwire Threadblade using Ghost Swipe with a poised intent beat, decisive burst phase, and tight recoil into idle. Preserve alpha-safe edges and stable silhouette readability frame-to-frame. VFX: startup glow cue, motion-trail smear, contact spark/impact flash, and short-lived settle particles aligned to card palette. Style DNA: ACT1_CYBERMYSTIC_SHARED_V3; lock shared silhouette grammar, shared palette discipline, shared lighting model, shared pixel-cluster dithering cadence, shared outline thickness, and shared readability framing. Detail Density: TRIPLE; include primary form callouts, secondary material layering notes, tertiary FX/compositing notes, timing-beat hierarchy, and explicit foreground/midground/background separation constraints.` | Animation endpoint args: `POST /animate-with-text-v3` with `{first_frame:{type:"base64",base64:<entity_sprite_base64>,format:"png"}, action:<animation_action>, frame_count:8, no_background:true, seed:<seed>}`
+- Effect-only animation prompt: `Use the latest generated idle sprite for Ghostwire Threadblade as animation source and apply <CARD_NAME> effect behavior to animate the player character (not a standalone effect sprite). Destination: active target as defined by card behavior. Keep staged startup -> release -> impact -> settle timing, transparent alpha-safe composition, and readability at 64x64.` | Animation endpoint args: `POST /animate-with-text-v3` with {first_frame:{type:"base64",base64:<latest_idle_sprite_base64>,format:"png"}, action:<animation_action>, frame_count:16, no_background:true, seed:<seed>}
+- SFX lookup query: `Ghostwire Threadblade Ghost Swipe card animation sfx, cyberpunk combat, cast whoosh, impact transient, mechanical/arcane layer`

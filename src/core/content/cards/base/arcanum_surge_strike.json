@@ -5,7 +5,7 @@
   "arcanaCost": 1,
   "targetMode": "enemy",
   "text": "Deal 6 damage through arcane surge.",
-  "tags": ["Strike", "Arcanum"],
+  "tags": ["Strike", "Echo"],
   "effects": {
     "damage": 6
   }

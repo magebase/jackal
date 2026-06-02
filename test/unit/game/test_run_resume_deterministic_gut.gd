@@ -4,7 +4,7 @@ const RunControllerScript = preload("res://src/game/run_controller.gd")
 
 func test_resume_run_is_deterministic_for_next_node() -> void:
 	var a := RunControllerScript.new()
-	var created := a.create_new_run_for_class(777, "cyber_knight")
+	var created := a.create_new_run_for_class(777, "chrome")
 	assert_true(created.get("ok", false))
 
 	var first_node: Dictionary = a.run_state.get_current_node()

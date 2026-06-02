@@ -27,17 +27,17 @@ func purchase_card(run_state: Dictionary, card_id: String, cost: int) -> Diction
 	return {"ok": true, "run_state": out}
 
 
-func purchase_shard(run_state: Dictionary, shard_id: String, cost: int) -> Dictionary:
+func purchase_relic(run_state: Dictionary, relic_id: String, cost: int) -> Dictionary:
 	var out := run_state.duplicate(true)
 	var cd := int(out.get("crypto_dust", 0))
 	if cd < cost:
 		return {"ok": false, "error_code": "insufficient_crypto_dust", "run_state": run_state}
 	cd -= cost
 	out["crypto_dust"] = cd
-	var relics: Array = out.get("relics", []).duplicate()
-	if not relics.has(shard_id):
-		relics.append(shard_id)
-	out["relics"] = relics
+	var relic_ids: Array = out.get("relics", []).duplicate()
+	if not relic_ids.has(relic_id):
+		relic_ids.append(relic_id)
+	out["relics"] = relic_ids
 	return {"ok": true, "run_state": out}
 
 
@@ -45,6 +45,8 @@ func purge_card(run_state: Dictionary, card_id: String) -> Dictionary:
 	var out := run_state.duplicate(true)
 	var purge_uses := int(out.get("purge_uses", 0))
 	var cost := get_purge_cost(purge_uses)
+	if out.get("relics", []).has("OldCoinCache"):
+		cost += 25
 	var cd := int(out.get("crypto_dust", 0))
 	if cd < cost:
 		return {"ok": false, "error_code": "insufficient_crypto_dust", "run_state": run_state}

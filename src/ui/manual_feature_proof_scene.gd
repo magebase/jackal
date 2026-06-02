@@ -26,7 +26,7 @@ func _ready() -> void:
 	_record(run_flow.get("character_panel").visible, "Stage starts at character selection")
 	_record(run_flow.get("biome_cards_row").get_child_count() == 3, "Tier 1 biome cards rendered (3 cards)")
 
-	run_flow.call("_on_character_selected", "cyber_knight")
+	run_flow.call("_on_character_selected", "chrome")
 	await get_tree().process_frame
 	_record(run_flow.get("biome_panel").visible, "Character selection advances to biome stage")
 

@@ -1,6 +1,183 @@
 {
   "CoolingExhaust": {
     "name": "Burning Chrome",
+    "tier": "common",
+    "class_scope": "chrome",
+    "effect_summary": "Heal 6 integrity after each encounter.",
+    "description": "Nanite heat-sink lattice restores integrity after combat victories and supports attrition-heavy lines.",
+    "icon_path": "res://assets/sprites/ui/relics/CoolingExhaust.png"
+  },
+  "LogicProbe": {
+    "name": "Ring of the Spider",
+    "tier": "common",
+    "class_scope": "ghostwire",
+    "effect_summary": "Draw 2 extra cards at combat start.",
+    "description": "A spider-ring logic probe front-loads setup and makes opening hands dramatically more important.",
+    "icon_path": "res://assets/sprites/ui/relics/LogicProbe.png"
+  },
+  "SubRoutineCore": {
+    "name": "Cracked Core",
+    "tier": "common",
+    "class_scope": "echo",
+    "effect_summary": "Start combat with a lightning daemon charge.",
+    "description": "This unstable daemon core turns early defensive lines into tempo starts and creates immediate pressure.",
+    "icon_path": "res://assets/sprites/ui/relics/SubRoutineCore.png"
+  },
+  "VeilAnchor": {
+    "name": "Veil Anchor",
+    "tier": "common",
+    "class_scope": "veilshifter",
+    "effect_summary": "Your first stance shift each combat gains a defensive pulse.",
+    "description": "A stabilizing anchor makes form-switching safer and rewards early stance play instead of hoarding shifts.",
+    "icon_path": "res://assets/sprites/ui/relics/VeilAnchor.png"
+  },
+  "OldCoinCache": {
+    "name": "Old Coin Cache",
+    "tier": "common",
+    "class_scope": "all",
+    "effect_summary": "Gain bonus Crypto-Dust, but shops trend more expensive.",
+    "description": "A contraband cash cache pushes risky routing and turns shop timing into a real macro decision.",
+    "icon_path": "res://assets/sprites/ui/relics/OldCoinCache.png"
+  },
+  "PacketSplice": {
+    "name": "Packet Splice",
+    "tier": "common",
+    "class_scope": "all",
+    "effect_summary": "The first status or curse drawn each combat gets replaced.",
+    "description": "Packet surgery lets junk-heavy decks reclaim tempo and makes accepting status pressure strategically viable.",
+    "icon_path": "res://assets/sprites/ui/relics/PacketSplice.png"
+  },
+  "CoreOverclocker": {
+    "name": "Core Overclocker",
+    "tier": "uncommon",
+    "class_scope": "chrome",
+    "effect_summary": "Open with a non-attack before an attack to spike damage; attack first and gain Heat.",
+    "description": "A throughput gland that rewards turn-order discipline and punishes blunt-force openers.",
+    "icon_path": "res://assets/sprites/ui/relics/CoreOverclocker.png"
+  },
+  "ToriiGatewayMesh": {
+    "name": "Torii Gateway Mesh",
+    "tier": "uncommon",
+    "class_scope": "ghostwire",
+    "effect_summary": "Multi-hit lines suppress enemy momentum with extra Lag.",
+    "description": "This red gate lattice turns chip-damage decks into intent-control decks by interrupting enemy follow-through.",
+    "icon_path": "res://assets/sprites/ui/relics/ToriiGatewayMesh.png"
+  },
+  "PenNibAccumulator": {
+    "name": "Pen Nib Accumulator",
+    "tier": "uncommon",
+    "class_scope": "echo",
+    "effect_summary": "Every fourth card in a line repeats its numeric effect.",
+    "description": "A charged stylus reservoir that converts counted card lines into burst turns and sequencing puzzles.",
+    "icon_path": "res://assets/sprites/ui/relics/PenNibAccumulator.png"
+  },
+  "GhostLatch": {
+    "name": "Ghost Latch",
+    "tier": "uncommon",
+    "class_scope": "veilshifter",
+    "effect_summary": "Retain the first generated card each turn.",
+    "description": "A spectral lock clasp lets combo decks bank created cards instead of spending them immediately.",
+    "icon_path": "res://assets/sprites/ui/relics/GhostLatch.png"
+  },
+  "ResonanceFork": {
+    "name": "Resonance Fork",
+    "tier": "uncommon",
+    "class_scope": "all",
+    "effect_summary": "Exact play-count turns pay out harmonic bonuses.",
+    "description": "A tuning-fork relic that makes card-count parity a live tactical puzzle every turn.",
+    "icon_path": "res://assets/sprites/ui/relics/ResonanceFork.png"
+  },
+  "BlackMarketIndex": {
+    "name": "Black Market Index",
+    "tier": "uncommon",
+    "class_scope": "all",
+    "effect_summary": "Shops offer more manipulation, elites pay less raw dust.",
+    "description": "This market ledger reorients a run toward shop planning, purges, and timing windows.",
+    "icon_path": "res://assets/sprites/ui/relics/BlackMarketIndex.png"
+  },
+  "MirrorBrain": {
+    "name": "Mirror Brain",
+    "tier": "rare",
+    "class_scope": "all",
+    "effect_summary": "The first card in a multi-card line echoes for bonus output.",
+    "description": "A mirrored cortical relic that rewards deliberate first-card selection and cast-line structure.",
+    "icon_path": "res://assets/sprites/ui/relics/MirrorBrain.png"
+  },
+  "TemporalScar": {
+    "name": "Temporal Scar",
+    "tier": "rare",
+    "class_scope": "all",
+    "effect_summary": "Timeline-style triggers duplicate.",
+    "description": "A cut through local time that turns delayed triggers and future hooks into engine pieces.",
+    "icon_path": "res://assets/sprites/ui/relics/TemporalScar.png"
+  },
+  "OverloadedCore": {
+    "name": "Overloaded Core",
+    "tier": "rare",
+    "class_scope": "chrome",
+    "effect_summary": "Class-engine condition turns become explosive and dangerous.",
+    "description": "A volatile manifold that converts committed engine turns into power spikes with real self-risk.",
+    "icon_path": "res://assets/sprites/ui/relics/OverloadedCore.png"
+  },
+  "GoldenIdolCore": {
+    "name": "Golden Idol Core",
+    "tier": "rare",
+    "class_scope": "all",
+    "effect_summary": "Elite and boss rewards gain higher choice quality at the cost of near-term card growth.",
+    "description": "A ritualized reward engine that sharpens macro drafting and encourages delayed gratification.",
+    "icon_path": "res://assets/sprites/ui/relics/GoldenIdolCore.png"
+  },
+  "DaemonFork": {
+    "name": "Daemon Fork",
+    "tier": "rare",
+    "class_scope": "echo",
+    "effect_summary": "The first setup effect each combat spawns a temporary duplicate.",
+    "description": "Twin daemon prongs clone your first real setup piece and reward carefully timed engine starts.",
+    "icon_path": "res://assets/sprites/ui/relics/DaemonFork.png"
+  },
+  "NullMap": {
+    "name": "Null Map",
+    "tier": "rare",
+    "class_scope": "all",
+    "effect_summary": "Preview an extra future route package at biome gateways.",
+    "description": "An impossible route engine that converts pathing into a high-information decision instead of a guess.",
+    "icon_path": "res://assets/sprites/ui/relics/NullMap.png"
+  },
+  "ArchiveCrown": {
+    "name": "Archive Crown",
+    "tier": "mythic",
+    "class_scope": "all",
+    "effect_summary": "Played cards can be archived into a separate recall economy.",
+    "description": "A black-market memory crown that creates a second long-run card economy inside a single run.",
+    "icon_path": "res://assets/sprites/ui/relics/ArchiveCrown.png"
+  },
+  "HushKernel": {
+    "name": "Hush Kernel",
+    "tier": "mythic",
+    "class_scope": "all",
+    "effect_summary": "Once per combat, negate an enemy rider and convert it into player value.",
+    "description": "A null-core interruption relic that rewards perfect intent reading and turn-by-turn precision.",
+    "icon_path": "res://assets/sprites/ui/relics/HushKernel.png"
+  },
+  "SingularityNeedle": {
+    "name": "Singularity Needle",
+    "tier": "mythic",
+    "class_scope": "all",
+    "effect_summary": "Single-card lines become mythic; wide lines weaken.",
+    "description": "An impossible spike that creates an entirely new archetype around precision one-card turns.",
+    "icon_path": "res://assets/sprites/ui/relics/SingularityNeedle.png"
+  },
+  "GodhandMesh": {
+    "name": "Godhand Mesh",
+    "tier": "mythic",
+    "class_scope": "all",
+    "effect_summary": "Boss combats offer deterministic rule rewrites before the fight unfolds.",
+    "description": "A ceremonial rule-engine mesh that rewires encounter planning at the highest stakes.",
+    "icon_path": "res://assets/sprites/ui/relics/GodhandMesh.png"
+  }
+}{
+  "CoolingExhaust": {
+    "name": "Burning Chrome",
     "description": "Nanite lattice restores 6 integrity after each encounter."
   },
   "LogicProbe": {

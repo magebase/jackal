@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="armor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2d425a"/>
+      <stop offset="100%" stop-color="#152230"/>
+    </linearGradient>
+    <linearGradient id="coat" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#40a6ff"/>
+      <stop offset="100%" stop-color="#295d8e"/>
+    </linearGradient>
+    <radialGradient id="visor" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#c8fbff" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#28d6ff" stop-opacity="0.25"/>
+    </radialGradient>
+  </defs>
+
+  <ellipse cx="32" cy="59" rx="15" ry="4" fill="#050a12" opacity="0.55"/>
+
+  <path d="M20 44 L24 27 L40 27 L44 44 L38 58 L26 58 Z" fill="url(#coat)"/>
+  <path d="M24 27 L40 27 L38 42 L26 42 Z" fill="url(#armor)"/>
+  <rect x="29" y="31" width="6" height="8" rx="2" fill="#9ff0ff" opacity="0.88"/>
+
+  <rect x="17" y="29" width="7" height="16" rx="3" fill="#24384f"/>
+  <rect x="40" y="29" width="7" height="16" rx="3" fill="#24384f"/>
+  <rect x="17" y="41" width="7" height="4" rx="2" fill="#3dd8ff" opacity="0.75"/>
+  <rect x="40" y="41" width="7" height="4" rx="2" fill="#3dd8ff" opacity="0.75"/>
+
+  <rect x="25" y="44" width="6" height="14" rx="2" fill="#304a67"/>
+  <rect x="33" y="44" width="6" height="14" rx="2" fill="#304a67"/>
+  <rect x="25" y="54" width="6" height="4" rx="1" fill="#141d2a"/>
+  <rect x="33" y="54" width="6" height="4" rx="1" fill="#141d2a"/>
+
+  <circle cx="32" cy="17" r="7.5" fill="#f3cfad"/>
+  <path d="M24 16 Q32 8 40 16 L40 20 L24 20 Z" fill="#172334"/>
+  <rect x="27" y="17" width="10" height="3" rx="1.5" fill="url(#visor)"/>
+  <rect x="28" y="21" width="8" height="2" rx="1" fill="#d4a889"/>
+</svg>

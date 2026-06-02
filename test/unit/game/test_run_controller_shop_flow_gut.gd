@@ -4,7 +4,7 @@ const RunController = preload("res://src/game/run_controller.gd")
 
 func test_complete_node_grants_crypto_dust() -> void:
 	var controller := RunController.new()
-	var created := controller.create_new_run_for_class(123, "cyber_knight")
+	var created := controller.create_new_run_for_class(123, "chrome")
 	assert_true(created.get("ok", false))
 	var before_cd := int(controller.run_state.crypto_dust)
 	var completed := controller.complete_node("r0_c0", "combat", 1)
@@ -13,7 +13,7 @@ func test_complete_node_grants_crypto_dust() -> void:
 
 func test_run_controller_shop_purchase_and_purge_updates_run_state() -> void:
 	var controller := RunController.new()
-	var created := controller.create_new_run_for_class(123, "code_weaver")
+	var created := controller.create_new_run_for_class(123, "ghostwire")
 	assert_true(created.get("ok", false))
 	controller.run_state.crypto_dust = 300
 	var purchase: Dictionary = controller.purchase_card("EMP_STRIKE", 50)

@@ -1,0 +1,6 @@
+{
+  "card_background": "artifacts/pixellab/chrome-vanguard/aegis-overclock/card-background-regen.png",
+  "card_art": "artifacts/pixellab/chrome-vanguard/aegis-overclock/card-art-regen-v3.png",
+  "note": "Card art is now a full card render (transparent outside card) with on-card effect text.",
+  "card_art_fullcard": "artifacts/pixellab/chrome-vanguard/aegis-overclock/card-art-fullcard-v1.png"
+}

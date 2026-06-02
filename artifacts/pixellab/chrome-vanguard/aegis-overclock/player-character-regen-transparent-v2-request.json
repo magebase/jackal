@@ -1,0 +1,13 @@
+{
+  "description": "pixel art, 64x64, low detail, game UI sprite, cyberpunk cybermystic, high readability, no text, Chrome Vanguard augmented chrome brute with broad armored core, heavy shoulder mass, furnace vents, south-east facing combat stance, readable silhouette, Palette: #070B12 #1B2738 #9FAFC2 #F2FAFF #FF8A2A #FF4A4A",
+  "detail": "highly detailed",
+  "image_size": {
+    "width": 64,
+    "height": 64
+  },
+  "view": "side",
+  "direction": "south-east",
+  "outline": "single color black outline",
+  "no_background": true,
+  "seed": 311
+}

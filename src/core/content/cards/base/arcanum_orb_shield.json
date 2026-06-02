@@ -5,7 +5,7 @@
   "arcanaCost": 1,
   "targetMode": "self",
   "text": "Gain 5 Firewall from Frost matrix.",
-  "tags": ["Ward", "Arcanum"],
+  "tags": ["Ward", "Echo"],
   "effects": {
     "ward": 5
   }

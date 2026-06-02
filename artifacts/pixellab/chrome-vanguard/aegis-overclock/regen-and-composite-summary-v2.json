@@ -1,0 +1,8 @@
+{
+  "player_character_transparent_png": "/home/aqua/dungeon-ecosystem-simulator/artifacts/pixellab/chrome-vanguard/aegis-overclock/player-character-regen-transparent-v2.png",
+  "player_character_with_background_png": "/home/aqua/dungeon-ecosystem-simulator/artifacts/pixellab/chrome-vanguard/aegis-overclock/player-character-regen-with-background-v2.png",
+  "card_background_png": "/home/aqua/dungeon-ecosystem-simulator/artifacts/pixellab/chrome-vanguard/aegis-overclock/card-background-regen-v2.png",
+  "card_background_from_api": false,
+  "card_art_source_png": "/home/aqua/dungeon-ecosystem-simulator/artifacts/pixellab/chrome-vanguard/aegis-overclock/card-art-regen-v3.png",
+  "card_composite_svg": "/home/aqua/dungeon-ecosystem-simulator/artifacts/pixellab/chrome-vanguard/aegis-overclock/aegis-overclock-composite-v2.svg"
+}

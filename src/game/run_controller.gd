@@ -10,6 +10,8 @@ const ClassRepository = preload("res://src/game/class_repository.gd")
 const ShopTransactionService = preload("res://src/game/shop_transaction_service.gd")
 const MetaProgressionService = preload("res://src/game/meta_progression_service.gd")
 const ProgressionController = preload("res://src/game/progression_controller.gd")
+const WeeklyModeCatalog = preload("res://src/game/weekly_mode_catalog.gd")
+const MutationCatalog = preload("res://src/game/mutation_catalog.gd")
 
 var run_state := RunState.new()
 var map_generator := MapGenerator.new()
@@ -20,44 +22,90 @@ var class_repository := ClassRepository.new()
 var shop_transactions := ShopTransactionService.new()
 var meta_progression := MetaProgressionService.new()
 var progression_controller := ProgressionController.new()
+var weekly_modes := WeeklyModeCatalog.new()
+var mutations := MutationCatalog.new()
 
 
-func create_new_run(seed_value: int, starting_deck: Array[String]) -> Dictionary:
+func create_new_run(
+	seed_value: int,
+	starting_deck: Array[String],
+	weekly_mode_id: String = "",
+	mutation_ids: Array[String] = []
+) -> Dictionary:
+	var setup := _resolve_mode_and_mutations(weekly_mode_id, mutation_ids)
+	if not bool(setup.get("ok", false)):
+		return setup
 	var map_data := map_generator.generate_act(seed_value, 8, 3)
-	run_state.initialize(seed_value, starting_deck, map_data, "")
+	run_state.initialize(
+		seed_value,
+		starting_deck,
+		map_data,
+		"",
+		str(setup.get("weekly_mode_id", "")),
+		setup.get("mutations", [])
+	)
 	return {
 		"ok": true,
 		"run": run_state.to_dict()
 	}
 
 
-func create_new_run_for_class(seed_value: int, selected_class_id: String) -> Dictionary:
+func create_new_run_for_class(
+	seed_value: int,
+	selected_class_id: String,
+	weekly_mode_id: String = "",
+	mutation_ids: Array[String] = []
+) -> Dictionary:
 	class_repository.ensure_loaded()
 	if not class_repository.has_class(selected_class_id):
 		return {"ok": false, "error_code": "unknown_class_id", "class_id": selected_class_id}
+	var setup := _resolve_mode_and_mutations(weekly_mode_id, mutation_ids)
+	if not bool(setup.get("ok", false)):
+		return setup
 	var starter_deck := class_repository.get_starter_deck(selected_class_id)
 	var class_data := class_repository.get_class_data(selected_class_id)
 	var map_data := map_generator.generate_act(seed_value, 8, 3)
-	run_state.initialize(seed_value, starter_deck, map_data, selected_class_id)
+	run_state.initialize(
+		seed_value,
+		starter_deck,
+		map_data,
+		selected_class_id,
+		str(setup.get("weekly_mode_id", "")),
+		setup.get("mutations", [])
+	)
 	var starter_shard_id := str(class_data.get("starter_shard_id", ""))
 	if starter_shard_id != "":
 		run_state.add_relic(starter_shard_id)
 	return {
 		"ok": true,
 		"run": run_state.to_dict(),
-		"class": class_data
+		"class": class_data,
+		"weekly_mode": setup.get("weekly_mode", {})
 	}
+
+
+func create_weekly_run_for_class(seed_value: int, selected_class_id: String, week_index: int) -> Dictionary:
+	var weekly_mode := weekly_modes.get_mode_for_week(week_index)
+	if not bool(weekly_mode.get("ok", false)):
+		return weekly_mode
+	return create_new_run_for_class(
+		seed_value,
+		selected_class_id,
+		str(weekly_mode.get("mode_id", "")),
+		weekly_mode.get("mutation_ids", [])
+	)
 
 
 func complete_node(node_id: String, node_type: String, risk_tier: int = 1) -> Dictionary:
 	run_state.visit_node(node_id)
-	var reward := reward_generator.generate_reward(run_state.run_seed + run_state.visited_node_ids.size(), node_type, risk_tier)
-	var cd_granted := _crypto_dust_for(node_type, risk_tier)
+	var run_snapshot := run_state.to_dict()
+	var reward := reward_generator.generate_reward(run_state.run_seed + run_state.visited_node_ids.size(), node_type, risk_tier, run_snapshot)
+	var cd_granted := _crypto_dust_for(node_type, risk_tier, run_snapshot)
 	run_state.crypto_dust += cd_granted
 	var execution := node_executor.execute_node(
 		run_state.run_seed,
 		node_type,
-		run_state.to_dict(),
+		run_snapshot,
 		run_state.visited_node_ids.size()
 	)
 	return {
@@ -79,8 +127,8 @@ func purchase_card(card_id: String, cost: int) -> Dictionary:
 	return out
 
 
-func purchase_shard(shard_id: String, cost: int) -> Dictionary:
-	var out := shop_transactions.purchase_shard(run_state.to_dict(), shard_id, cost)
+func purchase_relic(relic_id: String, cost: int) -> Dictionary:
+	var out := shop_transactions.purchase_relic(run_state.to_dict(), relic_id, cost)
 	if bool(out.get("ok", false)):
 		run_state.load_from_dict(out.get("run_state", {}))
 	out["run"] = run_state.to_dict()
@@ -123,20 +171,46 @@ func finalize_run(run_summary: Dictionary) -> Dictionary:
 	}
 
 
-func _crypto_dust_for(node_type: String, risk_tier: int) -> int:
+func _crypto_dust_for(node_type: String, risk_tier: int, run_snapshot: Dictionary = {}) -> int:
+	var base := 0
 	match node_type:
 		"combat":
-			return 20 + risk_tier * 5
+			base = 20 + risk_tier * 5
 		"elite":
-			return 40 + risk_tier * 10
+			base = 40 + risk_tier * 10
 		"boss":
-			return 80 + risk_tier * 10
+			base = 80 + risk_tier * 10
 		"event":
-			return 15 + risk_tier * 3
+			base = 15 + risk_tier * 3
 		"treasure":
-			return 25 + risk_tier * 5
+			base = 25 + risk_tier * 5
 		_:
-			return 0
+			base = 0
+	if run_snapshot.get("relics", []).has("OldCoinCache") and node_type in ["elite", "event", "treasure"]:
+		base += 15
+	base += mutations.crypto_dust_bonus_for(node_type, run_snapshot.get("mutations", []))
+	return base
+
+
+func _resolve_mode_and_mutations(weekly_mode_id: String, mutation_ids: Array[String]) -> Dictionary:
+	var resolved_weekly_mode := {}
+	var resolved_mutations: Array[String] = mutation_ids.duplicate()
+	if weekly_mode_id != "":
+		if not weekly_modes.has_mode(weekly_mode_id):
+			return {"ok": false, "error_code": "unknown_weekly_mode_id", "weekly_mode_id": weekly_mode_id}
+		resolved_weekly_mode = weekly_modes.get_mode(weekly_mode_id)
+		for mutation_id in resolved_weekly_mode.get("mutation_ids", []):
+			resolved_mutations.append(str(mutation_id))
+	resolved_mutations = mutations.normalize_mutations(resolved_mutations)
+	var validation := mutations.validate_mutations(resolved_mutations)
+	if not bool(validation.get("ok", false)):
+		return validation
+	return {
+		"ok": true,
+		"weekly_mode_id": weekly_mode_id,
+		"weekly_mode": resolved_weekly_mode,
+		"mutations": resolved_mutations,
+	}
 
 
 func save_run() -> String:

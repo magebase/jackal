@@ -57,7 +57,7 @@ const CARD_BASE_SFX := {
 	"NETWEAVER_VEIL_PIERCE": "res://assets/audio/sfx/cards/netweaver_veil_pierce/resolve.wav",
 	"OVERCLOCKED_SWING": "res://assets/audio/sfx/cards/overclocked_swing/resolve.wav",
 	"PROXY_LAYER": "res://assets/audio/sfx/cards/proxy_layer/resolve.wav",
-	"SYS_ADMIN": "res://assets/audio/sfx/cards/sys_admin/resolve.wav",
+	"SYS_ADMIN": "res://assets/audio/sfx/cards/proxy_layer/resolve.wav",
 	"THERMAL_VENTING": "res://assets/audio/sfx/cards/thermal_venting/resolve.wav",
 	"WEAVER_NULL_THREAD": "res://assets/audio/sfx/cards/weaver_null_thread/resolve.wav",
 	"WEAVER_SPIKE_THREAD": "res://assets/audio/sfx/cards/weaver_spike_thread/resolve.wav",
@@ -164,6 +164,9 @@ func _play_path_later(path: String, delay_seconds: float) -> void:
 
 
 func _play_path(path: String) -> void:
+	if path.to_lower().ends_with(".wav") and not _looks_like_wav(path):
+		push_error("SfxBank: invalid WAV header for %s" % path)
+		return
 	if not ResourceLoader.exists(path):
 		push_error("SfxBank: missing audio resource %s" % path)
 		return
@@ -187,3 +190,12 @@ func _load_stream(path: String) -> AudioStream:
 		_stream_cache[path] = stream
 		return stream
 	return null
+
+
+func _looks_like_wav(path: String) -> bool:
+	var f := FileAccess.open(path, FileAccess.READ)
+	if f == null:
+		return false
+	if f.get_length() < 4:
+		return false
+	return f.get_buffer(4).get_string_from_ascii() == "RIFF"

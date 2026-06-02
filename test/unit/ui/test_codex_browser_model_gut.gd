@@ -7,7 +7,7 @@ func test_codex_browser_model_summarizes_catalog() -> void:
 		"cards": ["BYTE_STRIKE", "FIREWALL", "EMP_STRIKE"],
 		"enemies": ["goblin_raider"],
 		"bosses": ["the_reflector"],
-		"classes": ["cyber_knight"],
+		"classes": ["chrome"],
 		"unlocks": ["CoolingExhaust"]
 	})
 	assert_eq(summary.size(), 5)

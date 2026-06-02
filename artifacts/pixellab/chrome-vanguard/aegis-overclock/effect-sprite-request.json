@@ -1,0 +1,13 @@
+{
+  "description": "pixel art, 64x64, low detail, game UI sprite, cyberpunk cybermystic, transparent background, high readability, no text, Chrome Vanguard Aegis Overclock effect, interlocking plated shield geometry, cool-core vent channel, reinforced guard ring lock, Palette: #070B12 #1B2738 #9FAFC2 #F2FAFF #FF8A2A #FF4A4A Style DNA: ACT1_CYBERMYSTIC_SHARED_V3; lock shared silhouette grammar, shared palette discipline, shared lighting model, shared pixel-cluster dithering cadence, shared outline thickness, and shared readability framing.",
+  "detail": "highly detailed",
+  "image_size": {
+    "width": 64,
+    "height": 64
+  },
+  "view": "side",
+  "direction": "south-west",
+  "outline": "single color black outline",
+  "no_background": true,
+  "seed": 13
+}

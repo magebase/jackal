@@ -34,6 +34,23 @@ func start_run(class_id: String, seed_value: int = 20260527) -> Dictionary:
 	return build_state()
 
 
+func start_weekly_run(class_id: String, week_index: int, seed_value: int = 20260527) -> Dictionary:
+	last_completion = {}
+	current_node_entered = false
+	current_node_resolved = false
+	active_node_execution = {}
+	health_current = health_max
+	onboarding_context = {
+		"class_selected": class_id != "",
+		"run_completed": false,
+		"market_spent": false,
+	}
+	var created: Dictionary = controller.create_new_weekly_run_for_class(seed_value, class_id, week_index)
+	if not bool(created.get("ok", false)):
+		return created
+	return build_state()
+
+
 func choose_next_node(node_id: String) -> Dictionary:
 	if not current_node_resolved:
 		return {"ok": false, "error_code": "current_node_not_resolved", "state": build_state()}
@@ -75,6 +92,20 @@ func shop_buy_card_from_current(index: int) -> Dictionary:
 	return {"ok": bool(out.get("ok", false)), "result": out, "state": build_state(), "node_execution": active_node_execution}
 
 
+func shop_buy_relic_from_current(index: int) -> Dictionary:
+	if str(controller.run_controller.run_state.get_current_node().get("type", "")) != "shop":
+		return {"ok": false, "error_code": "wrong_node_type", "state": build_state()}
+	var relic_offers: Array = active_node_execution.get("relic_offers", [])
+	if index < 0 or index >= relic_offers.size():
+		return {"ok": false, "error_code": "invalid_shop_relic_index", "state": build_state()}
+	var pick: Dictionary = relic_offers[index]
+	var out := controller.run_controller.purchase_relic(str(pick.get("relic_id", "")), int(pick.get("gold_cost", 0)))
+	if bool(out.get("ok", false)):
+		relic_offers.remove_at(index)
+		active_node_execution["relic_offers"] = relic_offers
+	return {"ok": bool(out.get("ok", false)), "result": out, "state": build_state(), "node_execution": active_node_execution}
+
+
 func shop_purge_card(card_id: String) -> Dictionary:
 	if str(controller.run_controller.run_state.get_current_node().get("type", "")) != "shop":
 		return {"ok": false, "error_code": "wrong_node_type", "state": build_state()}
@@ -105,24 +136,42 @@ func medbay_upgrade() -> Dictionary:
 func resolve_event_choice(choice_id: String) -> Dictionary:
 	if str(controller.run_controller.run_state.get_current_node().get("type", "")) != "event":
 		return {"ok": false, "error_code": "wrong_node_type", "state": build_state()}
+	var event_id := str(active_node_execution.get("event_id", ""))
+	if event_id == "":
+		return {"ok": false, "error_code": "missing_event_context", "state": build_state()}
+	var available_choices: Array = active_node_execution.get("choices", [])
+	if not available_choices.has(choice_id):
+		return {"ok": false, "error_code": "invalid_event_choice", "choice_id": choice_id, "state": build_state()}
 	var out := controller.run_controller.node_executor._event_engine.resolve_event(
 		controller.run_controller.run_state.run_seed + controller.run_controller.run_state.visited_node_ids.size(),
-		"router_feedback",
+		event_id,
 		choice_id,
 		controller.run_controller.run_state.to_dict()
 	)
 	if bool(out.get("ok", false)):
+		if out.has("deck"):
+			controller.run_controller.run_state.deck = out.get("deck", []).duplicate()
+		if out.has("relics"):
+			controller.run_controller.run_state.relics = out.get("relics", []).duplicate()
 		if out.has("crypto_dust"):
 			controller.run_controller.run_state.crypto_dust = int(out.get("crypto_dust", controller.run_controller.run_state.crypto_dust))
 		active_node_execution["event_outcome"] = out
 	return {"ok": bool(out.get("ok", false)), "result": out, "state": build_state(), "node_execution": active_node_execution}
 
 
-func treasure_take_relic(relic_id: String) -> Dictionary:
+func treasure_take_relic(relic_id: String = "") -> Dictionary:
 	if str(controller.run_controller.run_state.get_current_node().get("type", "")) != "treasure":
 		return {"ok": false, "error_code": "wrong_node_type", "state": build_state()}
-	controller.run_controller.run_state.add_relic(relic_id)
-	active_node_execution["treasure_taken"] = relic_id
+	var resolved_relic_id := relic_id
+	var choices: Array = active_node_execution.get("relic_choices", [])
+	if resolved_relic_id == "" and not choices.is_empty():
+		resolved_relic_id = str(choices[0])
+	if resolved_relic_id == "":
+		return {"ok": false, "error_code": "missing_relic_choice", "state": build_state()}
+	if not choices.is_empty() and not choices.has(resolved_relic_id):
+		return {"ok": false, "error_code": "invalid_relic_choice", "state": build_state(), "node_execution": active_node_execution}
+	controller.run_controller.run_state.add_relic(resolved_relic_id)
+	active_node_execution["treasure_taken"] = resolved_relic_id
 	return {"ok": true, "state": build_state(), "node_execution": active_node_execution}
 
 

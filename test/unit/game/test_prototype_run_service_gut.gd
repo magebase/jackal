@@ -4,7 +4,7 @@ const PrototypeRunServiceScript = preload("res://src/game/prototype_run_service.
 
 func test_start_run_exposes_current_node_and_onboarding() -> void:
 	var service := PrototypeRunServiceScript.new()
-	var out: Dictionary = service.start_run("cyber_knight", 123)
+	var out: Dictionary = service.start_run("chrome", 123)
 	assert_true(out.get("ok", false))
 	assert_false(out.get("current_node", {}).is_empty())
 	assert_true(out.get("onboarding", {}).has("steps"))
@@ -12,7 +12,7 @@ func test_start_run_exposes_current_node_and_onboarding() -> void:
 
 func test_complete_current_node_advances_or_finalizes() -> void:
 	var service := PrototypeRunServiceScript.new()
-	service.start_run("code_weaver", 123)
+	service.start_run("ghostwire", 123)
 	var entered: Dictionary = service.enter_current_node()
 	assert_true(bool(entered.get("ok", false)))
 	var out: Dictionary = service.complete_current_node()

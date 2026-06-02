@@ -1,0 +1,13 @@
+{
+  "description": "pixel art, 128x128, chrome vanguard player character, cyberpunk cybermystic armored knight, side view, south-east facing, with background, no text, high readability silhouette",
+  "detail": "highly detailed",
+  "image_size": {
+    "width": 128,
+    "height": 128
+  },
+  "view": "side",
+  "direction": "south-east",
+  "outline": "single color black outline",
+  "no_background": false,
+  "seed": 5101
+}

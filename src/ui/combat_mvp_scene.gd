@@ -7,6 +7,7 @@ const SfxBankScript = preload("res://src/audio/sfx_bank.gd")
 const PrototypeRunScene = preload("res://scenes/game/prototype_run.tscn")
 const RunFlowScene = preload("res://scenes/game/run_flow.tscn")
 const RunSessionBridgeScript = preload("res://src/game/run_session_bridge.gd")
+const ReleaseUxServiceScript = preload("res://src/game/release_ux_service.gd")
 const EnemyRegistryScript = preload("res://src/core/combat/enemy_registry.gd")
 const CoolingSentinelEnemyScript = preload("res://src/game/enemies/cooling_sentinel_enemy.gd")
 const DISCARD_DISSOLVE_SHADER := preload("res://src/ui/shaders/discard_dissolve_burn.gdshader")
@@ -61,10 +62,11 @@ var _fx_layer: Control
 var _ambient_layer: Control
 var _sprite_cache: Dictionary = {}
 var _sfx_bank: SfxBank
+var _release_ux := ReleaseUxServiceScript.new()
 var _run_context: Dictionary = {}
 var _run_header_panel: PanelContainer
 var _run_stats_label: Label
-var _run_implants_row: HBoxContainer
+var _run_relics_row: HBoxContainer
 var _enemy_registry := EnemyRegistryScript.new()
 var _runtime_combat_state = null
 var _active_enemy_id: String = ""
@@ -79,6 +81,9 @@ var _player_frostbite: int = 0
 var _player_chill: int = 0
 var _player_cost_surcharge_turns: int = 0
 var _enemy_visuals: Dictionary = {}
+var _idle_anim_frames: Array[String] = []
+var _idle_anim_active: bool = false
+var _enemy_action_playing: bool = false
 var _midground_layer: TextureRect
 var _foreground_layer: TextureRect
 
@@ -234,6 +239,8 @@ func _configure_enemy_runtime(node_execution: Dictionary) -> void:
 	var idle_tex := _load_runtime_png_texture(idle_path)
 	if idle_tex != null:
 		enemy_texture = idle_tex
+	_idle_anim_frames = _resolve_sequence_paths(str(_enemy_visuals.get("idle_anim_dir", "")), str(_enemy_visuals.get("idle_anim_prefix", "cooling_sentinel_idle_anim_")), 32)
+	_start_enemy_idle_animation()
 	_active_enemy_intent = _intent_for_enemy_turn(1)
 
 
@@ -354,9 +361,11 @@ func _apply_player_start_turn_statuses() -> String:
 
 
 func _play_enemy_ability_animation(intent: Dictionary) -> void:
+	_enemy_action_playing = true
 	var enemy_sprite := _target_sprite_rect(enemy_target)
 	var player_sprite_rect := _target_sprite_rect(self_target)
 	if enemy_sprite == null:
+		_enemy_action_playing = false
 		return
 
 	var char_dir := str(intent.get("character_dir", ""))
@@ -364,7 +373,8 @@ func _play_enemy_ability_animation(intent: Dictionary) -> void:
 	if char_frames.is_empty() and str(intent.get("target", "self")) == "self":
 		char_frames = _resolve_sequence_paths(str(_enemy_visuals.get("idle_anim_dir", "")), str(_enemy_visuals.get("idle_anim_prefix", "cooling_sentinel_idle_anim_")))
 	if not char_frames.is_empty():
-		await _play_texture_sequence_on_rect(enemy_sprite, char_frames, 0.05, true)
+		await _play_texture_sequence_on_rect(enemy_sprite, char_frames, 0.085, true)
+		await get_tree().create_timer(0.06).timeout
 
 	var effect_dir := str(intent.get("effect_dir", ""))
 	var player_target_dir := str(intent.get("player_target_dir", effect_dir))
@@ -385,7 +395,8 @@ func _play_enemy_ability_animation(intent: Dictionary) -> void:
 	if target_kind == "player" and player_sprite_rect != null and not char_frames.is_empty():
 		var hit_frames := _resolve_sequence_paths(str(_enemy_visuals.get("hit_anim_dir", "")), str(_enemy_visuals.get("hit_anim_prefix", "cooling_sentinel_hit_anim_")))
 		if not hit_frames.is_empty():
-			await _play_texture_sequence_on_rect(enemy_sprite, hit_frames, 0.045, true)
+			await _play_texture_sequence_on_rect(enemy_sprite, hit_frames, 0.070, true)
+	_enemy_action_playing = false
 
 
 func _target_sprite_rect(target: Control) -> TextureRect:
@@ -461,12 +472,15 @@ func _play_overlay_sequence_on_target(target: Control, frame_paths: Array[String
 	_fx_layer.add_child(overlay)
 
 	if not frame_paths.is_empty():
+		overlay.scale = Vector2(0.9, 0.9)
+		var pop := create_tween()
+		pop.tween_property(overlay, "scale", Vector2(1.0, 1.0), 0.10)
 		for frame_path in frame_paths:
 			var tex := _load_runtime_png_texture(str(frame_path))
 			if tex == null:
 				continue
 			overlay.texture = tex
-			await get_tree().create_timer(0.045).timeout
+			await get_tree().create_timer(0.070).timeout
 	else:
 		var static_tex := _load_runtime_png_texture(static_path)
 		if static_tex != null:
@@ -480,6 +494,29 @@ func _play_overlay_sequence_on_target(target: Control, frame_paths: Array[String
 	fade.tween_property(overlay, "modulate:a", 0.0, 0.12)
 	await fade.finished
 	overlay.queue_free()
+	await get_tree().create_timer(0.04).timeout
+
+
+func _start_enemy_idle_animation() -> void:
+	if _idle_anim_active:
+		return
+	if _idle_anim_frames.is_empty():
+		return
+	_idle_anim_active = true
+	call_deferred("_enemy_idle_loop")
+
+
+func _enemy_idle_loop() -> void:
+	await get_tree().process_frame
+	while is_inside_tree() and _idle_anim_active and enemy_hp > 0:
+		if _enemy_action_playing:
+			await get_tree().create_timer(0.05).timeout
+			continue
+		var sprite := _target_sprite_rect(enemy_target)
+		if sprite == null:
+			await get_tree().create_timer(0.1).timeout
+			continue
+		await _play_texture_sequence_on_rect(sprite, _idle_anim_frames, 0.095, false)
 
 
 func _draw_to_hand(count: int) -> void:
@@ -737,15 +774,11 @@ func _apply_sts_like_theme() -> void:
 	var hand_panel := get_node_or_null("HandArea") as PanelContainer
 	if hand_panel != null:
 		var hand_style := StyleBoxFlat.new()
-		hand_style.bg_color = Color(0.04, 0.05, 0.08, 0.84)
-		hand_style.border_color = Color(0.42, 0.70, 0.96, 0.66)
-		hand_style.border_width_top = 2
-		hand_style.border_width_left = 1
-		hand_style.border_width_right = 1
-		hand_style.corner_radius_top_left = 14
-		hand_style.corner_radius_top_right = 14
-		hand_style.corner_radius_bottom_left = 6
-		hand_style.corner_radius_bottom_right = 6
+		hand_style.bg_color = Color(0, 0, 0, 0)
+		hand_style.border_width_top = 0
+		hand_style.border_width_left = 0
+		hand_style.border_width_right = 0
+		hand_style.border_width_bottom = 0
 		hand_panel.add_theme_stylebox_override("panel", hand_style)
 
 	var player_target := self_target as PanelContainer
@@ -1174,9 +1207,10 @@ func _ensure_persistent_run_hud() -> void:
 	_run_stats_label.tooltip_text = "Live run stats carried from map state into combat."
 	wrapper.add_child(_run_stats_label)
 
-	_run_implants_row = HBoxContainer.new()
-	_run_implants_row.tooltip_text = "Implants active for this run."
-	wrapper.add_child(_run_implants_row)
+	_run_relics_row = HBoxContainer.new()
+	_run_relics_row.tooltip_text = "Relics active for this run."
+	_run_relics_row.theme_override_constants/separation = 6
+	wrapper.add_child(_run_relics_row)
 
 
 func _update_run_progress_hud() -> void:
@@ -1184,7 +1218,7 @@ func _update_run_progress_hud() -> void:
 		return
 	if _run_context.is_empty():
 		_run_stats_label.text = "Standalone combat preview"
-		for child in _run_implants_row.get_children():
+		for child in _run_relics_row.get_children():
 			child.queue_free()
 		return
 	var run_state: Dictionary = _run_context.get("run_state", {})
@@ -1196,13 +1230,118 @@ func _update_run_progress_hud() -> void:
 		draw_pile.size() + hand.size() + discard_pile.size(),
 		int(run_state.get("visited_node_ids", []).size())
 	]
-	for child in _run_implants_row.get_children():
+	for child in _run_relics_row.get_children():
 		child.queue_free()
 	for relic_id in run_state.get("relics", []):
-		var chip := Label.new()
-		chip.text = "[%s]" % str(relic_id)
-		chip.tooltip_text = "Active implant id: %s" % str(relic_id)
-		_run_implants_row.add_child(chip)
+		_run_relics_row.add_child(_build_relic_chip(str(relic_id)))
+
+
+func _build_relic_chip(relic_id: String) -> Control:
+	var metadata := _release_ux.get_relic_metadata(relic_id)
+	var display_name := str(metadata.get("name", relic_id))
+	var tier := str(metadata.get("tier", "common")).to_lower()
+	var effect_summary := str(metadata.get("effect_summary", ""))
+	var description := str(metadata.get("description", ""))
+	var palette := _relic_tier_palette(tier)
+
+	var chip := PanelContainer.new()
+	chip.mouse_filter = Control.MOUSE_FILTER_STOP
+	chip.tooltip_text = "%s [%s]\n%s\n%s" % [display_name, tier.capitalize(), effect_summary, description]
+
+	var style := StyleBoxFlat.new()
+	style.bg_color = palette["bg"]
+	style.border_color = palette["border"]
+	style.border_width_left = 1
+	style.border_width_right = 1
+	style.border_width_top = 1
+	style.border_width_bottom = 1
+	style.corner_radius_top_left = 7
+	style.corner_radius_top_right = 7
+	style.corner_radius_bottom_left = 7
+	style.corner_radius_bottom_right = 7
+	chip.add_theme_stylebox_override("panel", style)
+
+	var margin := MarginContainer.new()
+	margin.theme_override_constants/margin_left = 8
+	margin.theme_override_constants/margin_top = 4
+	margin.theme_override_constants/margin_right = 8
+	margin.theme_override_constants/margin_bottom = 4
+	chip.add_child(margin)
+
+	var row := HBoxContainer.new()
+	row.theme_override_constants/separation = 6
+	margin.add_child(row)
+
+	var icon_texture := _load_relic_chip_icon(relic_id)
+	if icon_texture != null:
+		var icon := TextureRect.new()
+		icon.custom_minimum_size = Vector2(16, 16)
+		icon.texture = icon_texture
+		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		row.add_child(icon)
+	else:
+		var icon_fallback := ColorRect.new()
+		icon_fallback.custom_minimum_size = Vector2(10, 10)
+		icon_fallback.color = palette["accent"]
+		row.add_child(icon_fallback)
+
+	var label := Label.new()
+	label.text = display_name
+	label.add_theme_color_override("font_color", palette["font"])
+	label.add_theme_font_size_override("font_size", 12)
+	row.add_child(label)
+
+	return chip
+
+
+func _relic_tier_palette(tier: String) -> Dictionary:
+	match tier:
+		"uncommon":
+			return {
+				"bg": Color(0.03, 0.10, 0.13, 0.92),
+				"border": Color(0.20, 0.82, 0.88, 0.95),
+				"accent": Color(0.20, 0.91, 1.0, 1.0),
+				"font": Color(0.90, 0.98, 1.0, 1.0)
+			}
+		"rare":
+			return {
+				"bg": Color(0.11, 0.09, 0.03, 0.94),
+				"border": Color(0.95, 0.76, 0.28, 0.98),
+				"accent": Color(1.0, 0.84, 0.42, 1.0),
+				"font": Color(1.0, 0.96, 0.86, 1.0)
+			}
+		"mythic":
+			return {
+				"bg": Color(0.10, 0.05, 0.12, 0.95),
+				"border": Color(0.78, 0.42, 1.0, 0.98),
+				"accent": Color(1.0, 0.84, 0.42, 1.0),
+				"font": Color(0.98, 0.94, 1.0, 1.0)
+			}
+		_:
+			return {
+				"bg": Color(0.05, 0.07, 0.10, 0.92),
+				"border": Color(0.55, 0.63, 0.72, 0.92),
+				"accent": Color(0.66, 0.74, 0.82, 1.0),
+				"font": Color(0.92, 0.95, 1.0, 1.0)
+			}
+
+
+func _load_relic_chip_icon(relic_id: String) -> Texture2D:
+	var explicit_path := _release_ux.get_relic_icon_path(relic_id)
+	if explicit_path != "":
+		var explicit_icon := _load_sprite_if_exists(explicit_path)
+		if explicit_icon != null:
+			return explicit_icon
+	var conventional_paths := [
+		"res://assets/sprites/ui/relics/%s.png" % relic_id,
+		"res://assets/sprites/ui/relics/%s.webp" % relic_id
+	]
+	for path in conventional_paths:
+		var texture := _load_sprite_if_exists(path)
+		if texture != null:
+			return texture
+	return null
 
 
 func _apply_tooltips() -> void:
@@ -1445,8 +1584,8 @@ func _apply_responsive_layout() -> void:
 	if viewport_size == Vector2.ZERO:
 		return
 
-	var target_w: float = clamp(viewport_size.x * 0.24, 280.0, 420.0)
-	var target_h: float = clamp(viewport_size.y * 0.46, 360.0, 560.0)
+	var target_w: float = clamp(viewport_size.x * 0.12, 140.0, 210.0)
+	var target_h: float = clamp(viewport_size.y * 0.23, 180.0, 280.0)
 	self_target.custom_minimum_size = Vector2(target_w, target_h)
 	enemy_target.custom_minimum_size = Vector2(target_w, target_h)
 	none_target.custom_minimum_size = Vector2(clamp(viewport_size.x * 0.18, 200.0, 320.0), clamp(viewport_size.y * 0.22, 180.0, 260.0))

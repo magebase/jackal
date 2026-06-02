@@ -1,0 +1,13 @@
+{
+  "description": "pixel art card background, cyberpunk steel panel, cyan-violet circuitry, readable card stage, no text",
+  "detail": "highly detailed",
+  "image_size": {
+    "width": 320,
+    "height": 480
+  },
+  "view": "side",
+  "direction": "south-east",
+  "outline": "single color black outline",
+  "no_background": false,
+  "seed": 313
+}

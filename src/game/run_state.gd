@@ -11,9 +11,18 @@ var relics: Array = []
 var visited_node_ids: Array = []
 var crypto_dust: int = 0
 var purge_uses: int = 0
+var weekly_mode_id: String = ""
+var mutations: Array = []
 
 
-func initialize(seed_value: int, starting_deck: Array[String], map: Dictionary, selected_class_id: String = "") -> RunState:
+func initialize(
+	seed_value: int,
+	starting_deck: Array[String],
+	map: Dictionary,
+	selected_class_id: String = "",
+	selected_weekly_mode_id: String = "",
+	selected_mutations: Array[String] = []
+) -> RunState:
 	run_seed = seed_value
 	act_index = 1
 	class_id = selected_class_id
@@ -22,6 +31,8 @@ func initialize(seed_value: int, starting_deck: Array[String], map: Dictionary, 
 	visited_node_ids.clear()
 	crypto_dust = 0
 	purge_uses = 0
+	weekly_mode_id = selected_weekly_mode_id
+	mutations = selected_mutations.duplicate()
 	map_data = map
 	current_node_id = _find_first_node_id(map)
 	return self
@@ -69,7 +80,9 @@ func to_dict() -> Dictionary:
 		"relics": relics,
 		"visited_node_ids": visited_node_ids,
 		"crypto_dust": crypto_dust,
-		"purge_uses": purge_uses
+		"purge_uses": purge_uses,
+		"weekly_mode_id": weekly_mode_id,
+		"mutations": mutations,
 	}
 
 
@@ -90,6 +103,10 @@ func load_from_dict(data: Dictionary) -> void:
 		visited_node_ids.append(str(node_id))
 	crypto_dust = int(data.get("crypto_dust", 0))
 	purge_uses = int(data.get("purge_uses", 0))
+	weekly_mode_id = str(data.get("weekly_mode_id", ""))
+	mutations = []
+	for mutation_id in data.get("mutations", []):
+		mutations.append(str(mutation_id))
 
 
 func _find_first_node_id(map: Dictionary) -> String:

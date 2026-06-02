@@ -5,7 +5,7 @@
   "arcanaCost": 1,
   "targetMode": "self",
   "text": "Deploy 5 Firewall.",
-  "tags": ["Ward", "Cybermystic"],
+  "tags": ["Ward", "Chrome"],
   "effects": {
     "ward": 5
   }

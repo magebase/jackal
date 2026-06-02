@@ -1,0 +1,11 @@
+{
+  "animation_source": "animate-with-text fallback",
+  "frame_count": 4,
+  "frames": [
+    "artifacts/pixellab/chrome-vanguard/aegis-overclock/effect-animation-v2fallback-frame-01.png",
+    "artifacts/pixellab/chrome-vanguard/aegis-overclock/effect-animation-v2fallback-frame-02.png",
+    "artifacts/pixellab/chrome-vanguard/aegis-overclock/effect-animation-v2fallback-frame-03.png",
+    "artifacts/pixellab/chrome-vanguard/aegis-overclock/effect-animation-v2fallback-frame-04.png"
+  ],
+  "gif": "artifacts/pixellab/chrome-vanguard/aegis-overclock/effect-animation-v2fallback.gif"
+}

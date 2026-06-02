@@ -5,7 +5,7 @@
   "arcanaCost": 1,
   "targetMode": "enemy",
   "text": "Breach one enemy for 6 damage.",
-  "tags": ["Strike", "Cybermystic"],
+  "tags": ["Strike", "Chrome"],
   "effects": {
     "damage": 6
   }

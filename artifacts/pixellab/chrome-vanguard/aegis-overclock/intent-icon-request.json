@@ -1,0 +1,13 @@
+{
+  "description": "pixel art, 64x64, game UI icon sprite, cyberpunk cybermystic, transparent background, no text, pretty polished intent tooltip icon for Chrome Vanguard - Aegis Overclock; icon-only (no full body). Represent ability behavior from 'Gain 18 Ward. Vent 4 Overclock heat. Gain 1 Forge.' via interlocking shield geometry, stable circular guard ring, cool cyan core, vent-release seam accents, and rebound glint highlights. Keep thick readable center mass, crisp black outline, strong negative space, and immediate at-a-glance intent readability.",
+  "detail": "highly detailed",
+  "image_size": {
+    "width": 64,
+    "height": 64
+  },
+  "view": "side",
+  "direction": "south-west",
+  "outline": "single color black outline",
+  "no_background": true,
+  "seed": 7
+}

@@ -5,7 +5,7 @@
   "arcanaCost": 1,
   "targetMode": "self",
   "text": "Gain 5 Evasion Weave.",
-  "tags": ["Ward", "Weaver"],
+  "tags": ["Ward", "Ghostwire"],
   "effects": {
     "ward": 5
   }

@@ -4,7 +4,7 @@ const PrototypeRunServiceScript = preload("res://src/game/prototype_run_service.
 
 func test_prototype_run_service_can_finalize_run_with_recap() -> void:
 	var service := PrototypeRunServiceScript.new()
-	var started: Dictionary = service.start_run("cyber_knight", 20260527)
+	var started: Dictionary = service.start_run("chrome", 20260527)
 	assert_true(started.get("ok", false))
 	var finalized_ok := false
 	for _i in range(30):

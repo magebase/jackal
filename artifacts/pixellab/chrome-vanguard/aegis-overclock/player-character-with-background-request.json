@@ -1,0 +1,13 @@
+{
+  "description": "pixel art, 96x96, game character sprite, cyberpunk cybermystic, Chrome Vanguard armored techno-knight with broad shoulders and red visor, side view, south-east facing combat stance, high readability silhouette, no text, Palette: #070B12 #1B2738 #9FAFC2 #F2FAFF #FF8A2A #FF4A4A, with subtle environment background",
+  "detail": "highly detailed",
+  "image_size": {
+    "width": 256,
+    "height": 256
+  },
+  "view": "side",
+  "direction": "south-east",
+  "outline": "single color black outline",
+  "no_background": false,
+  "seed": 304
+}

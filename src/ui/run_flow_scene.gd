@@ -18,7 +18,7 @@ const BIOME_DEFS := [
 			"Mechanical enemies roll enhanced intent icons",
 			"Coolant terrain visuals enabled"
 		],
-		"background": "res://assets/sprites/placeholders/combat_background.svg"
+		"background": "res://assets/sprites/placeholders/prototype_map_background.png"
 	},
 	{
 		"id": "signal_catacombs",
@@ -177,6 +177,8 @@ func _build_biome_cards() -> void:
 		var bg_path := str(biome.get("background", ""))
 		if bg_path != "" and ResourceLoader.exists(bg_path):
 			bg.texture = load(bg_path)
+		if bg.texture == null and ResourceLoader.exists("res://assets/sprites/placeholders/prototype_map_background.png"):
+			bg.texture = load("res://assets/sprites/placeholders/prototype_map_background.png")
 		if not bool(biome.get("available", false)):
 			bg.modulate = Color(0.45, 0.45, 0.45, 1.0)
 		v.add_child(bg)

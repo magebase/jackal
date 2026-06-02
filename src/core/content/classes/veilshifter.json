@@ -1,0 +1,23 @@
+{
+  "id": "veilshifter",
+  "name": "Veilshifter",
+  "starter_shard_id": "VeilAnchor",
+  "starter_deck": [
+    "NETWEAVER_PROBE_GLITCH",
+    "NETWEAVER_VEIL_PIERCE",
+    "NETWEAVER_VEIL_PIERCE",
+    "NETWEAVER_VEIL_PIERCE",
+    "NETWEAVER_VEIL_PIERCE",
+    "NETWEAVER_HARMONIC_SHIELD",
+    "NETWEAVER_HARMONIC_SHIELD",
+    "NETWEAVER_HARMONIC_SHIELD",
+    "NETWEAVER_HARMONIC_SHIELD",
+    "PROXY_LAYER",
+    "FUSION_REACTOR"
+  ],
+  "weighted_relic_pool": {
+    "VeilAnchor": 12,
+    "LogicProbe": 4,
+    "TemporalScar": 4
+  }
+}

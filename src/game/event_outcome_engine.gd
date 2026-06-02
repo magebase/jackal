@@ -28,10 +28,10 @@ func _resolve_forbidden_library(choice_id: String, run_state: Dictionary) -> Dic
 				deck[i] = "EMP_STRIKE"
 		return {"ok": true, "event_id": "forbidden_library", "deck": deck, "note": "Transformed BYTE_STRIKE to EMP_STRIKE"}
 	if choice_id == "gain_relic_mirror_brain":
-		var relics: Array = run_state.get("relics", []).duplicate()
-		if not relics.has("MirrorBrain"):
-			relics.append("MirrorBrain")
-		return {"ok": true, "event_id": "forbidden_library", "relics": relics, "note": "Gained MirrorBrain"}
+			var relic_ids: Array = run_state.get("relics", []).duplicate()
+			if not relic_ids.has("MirrorBrain"):
+				relic_ids.append("MirrorBrain")
+			return {"ok": true, "event_id": "forbidden_library", "relics": relic_ids, "note": "Gained MirrorBrain"}
 	return {"ok": false, "error_code": "unknown_choice_id", "choice_id": choice_id}
 
 

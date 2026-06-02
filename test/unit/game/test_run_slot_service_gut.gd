@@ -16,12 +16,12 @@ func test_create_list_load_delete_slots_with_pagination() -> void:
 	for i in range(10):
 		var runtime := {
 			"run_state": {
-				"class_id": "cyber_knight",
+				"class_id": "chrome",
 				"run_seed": i + 1
 			}
 		}
 		var metadata := {
-			"class_id": "cyber_knight",
+			"class_id": "chrome",
 			"floors_cleared": i,
 			"crypto_dust": i * 10
 		}
@@ -51,21 +51,21 @@ func test_upsert_autosave_and_load() -> void:
 	var slots := RunSlotServiceScript.new()
 	var runtime_a := {
 		"run_state": {
-			"class_id": "cyber_knight",
+			"class_id": "chrome",
 			"run_seed": 100
 		}
 	}
-	var first := slots.upsert_autosave(runtime_a, {"class_id": "cyber_knight", "floors_cleared": 1, "crypto_dust": 15})
+	var first := slots.upsert_autosave(runtime_a, {"class_id": "chrome", "floors_cleared": 1, "crypto_dust": 15})
 	assert_true(bool(first.get("ok", false)), "first autosave should succeed")
 	assert_eq(str(first.get("slot_id", "")), "autosave", "autosave slot id should be fixed")
 
 	var runtime_b := {
 		"run_state": {
-			"class_id": "cyber_knight",
+			"class_id": "chrome",
 			"run_seed": 200
 		}
 	}
-	var second := slots.upsert_autosave(runtime_b, {"class_id": "cyber_knight", "floors_cleared": 2, "crypto_dust": 30})
+	var second := slots.upsert_autosave(runtime_b, {"class_id": "chrome", "floors_cleared": 2, "crypto_dust": 30})
 	assert_true(bool(second.get("ok", false)), "second autosave should succeed")
 
 	var loaded: Dictionary = slots.load_slot("autosave")

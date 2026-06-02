@@ -1,0 +1,13 @@
+{
+  "description": "pixel art full card background, cyberpunk steel frame with glowing circuitry, no text, detailed texture",
+  "detail": "highly detailed",
+  "image_size": {
+    "width": 512,
+    "height": 512
+  },
+  "view": "side",
+  "direction": "south-east",
+  "outline": "single color black outline",
+  "no_background": false,
+  "seed": 5201
+}

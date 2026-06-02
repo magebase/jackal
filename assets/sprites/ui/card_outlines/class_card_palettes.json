@@ -1,0 +1,33 @@
+{
+  "notes": {
+    "policy": "Class palettes are unique but not tied to fixed lore colors. Use class IDs and remap freely.",
+    "readability": "Keep bottom text area light for all palettes. Apply palette to border, title strip, and cost frame only."
+  },
+  "classes": {
+    "class_01": {
+      "common": {"primary": "#3A5A78", "secondary": "#6FA7CF", "accent": "#CDE8FF"},
+      "uncommon": {"primary": "#2F6B63", "secondary": "#56B39E", "accent": "#CFF7E8"},
+      "rare": {"primary": "#2C3A70", "secondary": "#6E86D9", "accent": "#DDE4FF"}
+    },
+    "class_02": {
+      "common": {"primary": "#6A3F58", "secondary": "#B57AA0", "accent": "#F5D7EB"},
+      "uncommon": {"primary": "#5A4A2E", "secondary": "#B19761", "accent": "#F3E6C7"},
+      "rare": {"primary": "#5E2F2F", "secondary": "#B96363", "accent": "#FFD7D7"}
+    },
+    "class_03": {
+      "common": {"primary": "#2E5A45", "secondary": "#57A57B", "accent": "#D3F0DE"},
+      "uncommon": {"primary": "#3E4D6B", "secondary": "#7A91C2", "accent": "#DCE7FF"},
+      "rare": {"primary": "#2A4E5A", "secondary": "#58A7BD", "accent": "#D6F5FF"}
+    },
+    "class_04": {
+      "common": {"primary": "#5C4B73", "secondary": "#9A82C3", "accent": "#E5DAFF"},
+      "uncommon": {"primary": "#6B5A3E", "secondary": "#BDA56E", "accent": "#F5EBCF"},
+      "rare": {"primary": "#4C3A5F", "secondary": "#8E6CC0", "accent": "#E8DDFF"}
+    }
+  },
+  "neutral": {
+    "playable": {"primary": "#505861", "secondary": "#8A949E", "accent": "#E8EDF2"},
+    "status": {"primary": "#4D535A", "secondary": "#7F8791", "accent": "#D9DEE4"},
+    "curse": {"primary": "#542B44", "secondary": "#8E476F", "accent": "#F1D9E7"}
+  }
+}

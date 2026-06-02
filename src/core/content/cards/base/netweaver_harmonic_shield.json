@@ -5,7 +5,7 @@
   "arcanaCost": 1,
   "targetMode": "self",
   "text": "Gain 5 Harmonic Firewall.",
-  "tags": ["Ward", "Netweaver"],
+  "tags": ["Ward", "Veilshifter"],
   "effects": {
     "ward": 5
   }

@@ -1,0 +1,12 @@
+{
+  "idle_source_png": "artifacts/pixellab/chrome-vanguard/aegis-overclock/player-idle-latest.png",
+  "animation_frames": [
+    "artifacts/pixellab/chrome-vanguard/aegis-overclock/player-animation-from-idle-frame-01.png",
+    "artifacts/pixellab/chrome-vanguard/aegis-overclock/player-animation-from-idle-frame-02.png",
+    "artifacts/pixellab/chrome-vanguard/aegis-overclock/player-animation-from-idle-frame-03.png",
+    "artifacts/pixellab/chrome-vanguard/aegis-overclock/player-animation-from-idle-frame-04.png"
+  ],
+  "animation_gif": "artifacts/pixellab/chrome-vanguard/aegis-overclock/player-animation-from-idle.gif",
+  "frame_count": 4,
+  "note": "Animation generated from latest player idle sprite as source image."
+}

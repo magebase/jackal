@@ -10,6 +10,8 @@ const RunSessionBridgeScript = preload("res://src/game/run_session_bridge.gd")
 const RunSlotServiceScript = preload("res://src/game/run_slot_service.gd")
 const CoolingSentinelEnemyScript = preload("res://src/game/enemies/cooling_sentinel_enemy.gd")
 
+const PLAYER_PLACEHOLDER_TEXTURE_PATH := "res://assets/sprites/placeholders/player_character.svg"
+
 @onready var header_label: Label = %HeaderLabel
 @onready var map_scroll: ScrollContainer = %MapScroll
 @onready var map_canvas: Control = %MapCanvas
@@ -51,11 +53,13 @@ var _node_screen_type: String = ""
 var _active_slot_id: String = ""
 var _run_header_panel: PanelContainer
 var _run_header_label: Label
-var _run_implants_row: HBoxContainer
+var _run_relics_row: HBoxContainer
 
 
 func _ready() -> void:
-	player_texture = _make_character_texture(Color(0.24, 0.65, 1.0), Color(0.96, 0.85, 0.71), Color(0.39, 0.46, 0.55))
+	player_texture = _load_runtime_png_texture(PLAYER_PLACEHOLDER_TEXTURE_PATH)
+	if player_texture == null:
+		player_texture = _make_character_texture(Color(0.24, 0.65, 1.0), Color(0.96, 0.85, 0.71), Color(0.39, 0.46, 0.55))
 	enemy_grunt_texture = _make_character_texture(Color(0.85, 0.28, 0.28), Color(0.86, 0.71, 0.60), Color(0.31, 0.34, 0.39))
 	enemy_elite_texture = _make_character_texture(Color(0.16, 0.64, 0.31), Color(0.77, 0.83, 0.65), Color(0.12, 0.16, 0.22))
 	enemy_boss_texture = _make_character_texture(Color(0.49, 0.23, 0.92), Color(0.80, 0.71, 0.86), Color(0.07, 0.09, 0.16), true)
@@ -71,19 +75,19 @@ func _ready() -> void:
 	netweaver_button.mouse_entered.connect(func() -> void: _play_ui_sfx("hover"))
 	cyber_button.pressed.connect(func() -> void:
 		_play_ui_sfx("confirm")
-		_on_start_class_pressed("cyber_knight")
+		_on_start_class_pressed("chrome")
 	)
 	code_weaver_button.pressed.connect(func() -> void:
 		_play_ui_sfx("confirm")
-		_on_start_class_pressed("code_weaver")
+		_on_start_class_pressed("ghostwire")
 	)
 	arcanum_button.pressed.connect(func() -> void:
 		_play_ui_sfx("confirm")
-		_on_start_class_pressed("arcanum_programmer")
+		_on_start_class_pressed("echo")
 	)
 	netweaver_button.pressed.connect(func() -> void:
 		_play_ui_sfx("confirm")
-		_on_start_class_pressed("netweaver")
+		_on_start_class_pressed("veilshifter")
 	)
 	complete_button.pressed.connect(_on_complete_pressed)
 	onboarding_button.pressed.connect(_on_show_onboarding_pressed)
@@ -115,10 +119,10 @@ func _ready() -> void:
 			_refresh_ui(imported.get("state", service.build_state()))
 		else:
 			_active_slot_id = ""
-			_refresh_ui(service.start_run("cyber_knight"))
+			_refresh_ui(service.start_run("chrome"))
 	else:
 		_active_slot_id = ""
-		_refresh_ui(service.start_run("cyber_knight"))
+		_refresh_ui(service.start_run("chrome"))
 
 
 func _on_start_class_pressed(class_id: String) -> void:
@@ -567,7 +571,7 @@ func _enter_current_node_screen() -> void:
 			node_secondary_button.text = "Auto Resolve"
 		"shop":
 			node_primary_button.text = "Buy First Card"
-			node_secondary_button.text = "Purge BYTE_STRIKE"
+			node_secondary_button.text = "Buy First Relic"
 		"campfire":
 			node_primary_button.text = "Heal"
 			node_secondary_button.text = "Upgrade"
@@ -590,13 +594,26 @@ func _node_body_text(node_type: String, node_execution: Dictionary) -> String:
 			for i in range(cards.size()):
 				var c: Dictionary = cards[i]
 				lines.append("%d. %s (%d CD)" % [i + 1, str(c.get("card_id", "?")), int(c.get("gold_cost", 0))])
+			var relic_offers: Array = node_execution.get("relic_offers", [])
+			if not relic_offers.is_empty():
+				lines.append("Relics:")
+				for i in range(relic_offers.size()):
+					var r: Dictionary = relic_offers[i]
+					lines.append("R%d. %s [%s] (%d CD)" % [i + 1, str(r.get("name", r.get("relic_id", "?"))), str(r.get("tier", "common")), int(r.get("gold_cost", 0))])
+			lines.append("Purge cost: %d CD" % int(node_execution.get("remove_card_cost", 75)))
 			return "\n".join(lines)
 		"campfire":
 			return "Medbay options: heal or upgrade card."
 		"event":
 			return "Router feedback event. Choose your outcome."
 		"treasure":
-			return "Treasure cache found. Claim relic or fallback dust."
+			var choices: Array = node_execution.get("relic_choices", [])
+			var names: Array[String] = []
+			for relic_id in choices:
+				names.append(str(service.controller.release_ux.get_unlock_display_name(str(relic_id))))
+			if names.is_empty():
+				return "Treasure cache found. Claim relic or fallback dust."
+			return "Treasure cache found. Relic choices: %s" % ", ".join(names)
 		"combat", "elite", "boss":
 			return "Encounter prepared. Enter combat or auto resolve this node."
 		_:
@@ -627,9 +644,11 @@ func _on_node_primary_pressed() -> void:
 			node_screen_body.text = JSON.stringify(ev_a.get("result", {}))
 		"treasure":
 			_play_ui_sfx("open")
-			var treasure_outcome := service.treasure_take_relic("CoolingExhaust")
+			var treasure_outcome := service.treasure_take_relic()
 			_refresh_ui(treasure_outcome.get("state", service.build_state()))
-			node_screen_body.text = "Claimed relic Burning Chrome."
+			var taken_relic := str(treasure_outcome.get("node_execution", {}).get("treasure_taken", ""))
+			var relic_name := str(service.controller.release_ux.get_unlock_display_name(taken_relic))
+			node_screen_body.text = "Claimed relic %s." % relic_name
 
 
 func _on_node_secondary_pressed() -> void:
@@ -641,7 +660,7 @@ func _on_node_secondary_pressed() -> void:
 			_on_complete_pressed()
 		"shop":
 			_play_ui_sfx("error")
-			var out := service.shop_purge_card("BYTE_STRIKE")
+			var out := service.shop_buy_relic_from_current(0)
 			_refresh_ui(out.get("state", service.build_state()))
 			node_screen_body.text = JSON.stringify(out.get("result", {}))
 		"campfire":
@@ -787,9 +806,9 @@ func _ensure_persistent_run_hud() -> void:
 	_run_header_label.tooltip_text = "Live in-progress run stats."
 	wrapper.add_child(_run_header_label)
 
-	_run_implants_row = HBoxContainer.new()
-	_run_implants_row.tooltip_text = "Active implants carried into this run."
-	wrapper.add_child(_run_implants_row)
+	_run_relics_row = HBoxContainer.new()
+	_run_relics_row.tooltip_text = "Active relics carried into this run."
+	wrapper.add_child(_run_relics_row)
 
 
 func _update_persistent_run_hud(state: Dictionary) -> void:
@@ -805,20 +824,20 @@ func _update_persistent_run_hud(state: Dictionary) -> void:
 		int(run.get("visited_node_ids", []).size()),
 		str(state.get("current_node", {}).get("id", "-"))
 	]
-	for child in _run_implants_row.get_children():
+	for child in _run_relics_row.get_children():
 		child.queue_free()
 	for relic_id in run.get("relics", []):
 		var chip := Label.new()
 		chip.text = "[%s]" % str(service.controller.release_ux.get_unlock_display_name(str(relic_id)))
-		chip.tooltip_text = "Implant: %s" % str(relic_id)
-		_run_implants_row.add_child(chip)
+		chip.tooltip_text = "Relic: %s" % str(relic_id)
+		_run_relics_row.add_child(chip)
 
 
 func _apply_tooltips() -> void:
-	cyber_button.tooltip_text = "Start a run as Cybermystic."
-	code_weaver_button.tooltip_text = "Start a run as Weaver."
-	arcanum_button.tooltip_text = "Start a run as Arcanum."
-	netweaver_button.tooltip_text = "Start a run as Netweaver."
+	cyber_button.tooltip_text = "Start a run as Chrome."
+	code_weaver_button.tooltip_text = "Start a run as Ghostwire."
+	arcanum_button.tooltip_text = "Start a run as Echo."
+	netweaver_button.tooltip_text = "Start a run as Veilshifter."
 	complete_button.tooltip_text = "Resolve the current node."
 	onboarding_button.tooltip_text = "Open onboarding checkpoint details."
 	unlock_button.tooltip_text = "Preview unlock feedback for this profile."

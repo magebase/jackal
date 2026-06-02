@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="768" viewBox="0 0 512 768">
+  <defs>
+    <linearGradient id="sceneBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#060b14"/>
+      <stop offset="55%" stop-color="#0d1a2d"/>
+      <stop offset="100%" stop-color="#120b1d"/>
+    </linearGradient>
+    <radialGradient id="sceneGlowA" cx="18%" cy="20%" r="55%">
+      <stop offset="0%" stop-color="#29d8f5" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#29d8f5" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="sceneGlowB" cx="82%" cy="76%" r="50%">
+      <stop offset="0%" stop-color="#ff5db8" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#ff5db8" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="cardFrame" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1b2a3e"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="cardInner" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#101a29"/>
+      <stop offset="100%" stop-color="#0a111d"/>
+    </linearGradient>
+    <linearGradient id="artBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2f4f74"/>
+      <stop offset="45%" stop-color="#2078a0"/>
+      <stop offset="100%" stop-color="#5f2f77"/>
+    </linearGradient>
+    <radialGradient id="artPulse" cx="56%" cy="38%" r="58%">
+      <stop offset="0%" stop-color="#a8f6ff" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#a8f6ff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gem" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8ae8ff"/>
+      <stop offset="100%" stop-color="#1ea8dd"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Generated page background so the card render is visible in-context -->
+  <rect width="512" height="768" fill="url(#sceneBg)"/>
+  <rect width="512" height="768" fill="url(#sceneGlowA)"/>
+  <rect width="512" height="768" fill="url(#sceneGlowB)"/>
+  <g opacity="0.16" stroke="#77dfff" stroke-width="1">
+    <path d="M0 96 H512"/>
+    <path d="M0 224 H512"/>
+    <path d="M0 352 H512"/>
+    <path d="M0 480 H512"/>
+    <path d="M0 608 H512"/>
+    <path d="M96 0 V768"/>
+    <path d="M224 0 V768"/>
+    <path d="M352 0 V768"/>
+    <path d="M480 0 V768"/>
+  </g>
+
+  <!-- Composite card -->
+  <g transform="translate(138 92)">
+    <rect x="0" y="0" width="236" height="332" rx="16" fill="url(#cardFrame)" stroke="#89b4d8" stroke-width="2"/>
+    <rect x="7" y="7" width="222" height="318" rx="13" fill="url(#cardInner)"/>
+
+    <!-- Header -->
+    <text x="16" y="34" fill="#eef6ff" font-size="22" font-family="Verdana, Arial, sans-serif" font-weight="700">BYTE STRIKE</text>
+    <g transform="translate(178 14)">
+      <polygon points="20,0 40,12 40,36 20,48 0,36 0,12" fill="url(#gem)" stroke="#d6f7ff" stroke-width="1.5"/>
+      <text x="20" y="30" text-anchor="middle" fill="#062033" font-size="18" font-family="Verdana, Arial, sans-serif" font-weight="700">M1</text>
+    </g>
+
+    <!-- Art panel -->
+    <g transform="translate(16 50)">
+      <rect x="0" y="0" width="204" height="140" rx="12" fill="#081424" stroke="#4f6f92" stroke-width="1.5"/>
+      <rect x="4" y="4" width="196" height="132" rx="10" fill="url(#artBg)"/>
+      <rect x="4" y="4" width="196" height="132" rx="10" fill="url(#artPulse)"/>
+      <g opacity="0.2" stroke="#d6f8ff" stroke-width="1">
+        <path d="M24 8 V136"/>
+        <path d="M56 8 V136"/>
+        <path d="M88 8 V136"/>
+        <path d="M120 8 V136"/>
+        <path d="M152 8 V136"/>
+        <path d="M184 8 V136"/>
+      </g>
+      <g transform="translate(82 28)">
+        <ellipse cx="20" cy="88" rx="28" ry="8" fill="#060d17" opacity="0.7"/>
+        <path d="M4 70 L10 38 L30 38 L36 70 L29 88 L11 88 Z" fill="#2f8ad1"/>
+        <rect x="10" y="38" width="20" height="22" rx="4" fill="#263a53"/>
+        <rect x="0" y="44" width="8" height="24" rx="3" fill="#2a3e58"/>
+        <rect x="32" y="44" width="8" height="24" rx="3" fill="#2a3e58"/>
+        <rect x="11" y="70" width="7" height="18" rx="2" fill="#31485f"/>
+        <rect x="22" y="70" width="7" height="18" rx="2" fill="#31485f"/>
+        <circle cx="20" cy="24" r="9" fill="#f2ccaa"/>
+        <path d="M11 22 Q20 12 29 22 L29 26 L11 26 Z" fill="#18253a"/>
+        <rect x="14" y="24" width="12" height="4" rx="2" fill="#94ecff" opacity="0.9"/>
+      </g>
+    </g>
+
+    <!-- Meta row -->
+    <g transform="translate(16 205)">
+      <rect x="0" y="0" width="204" height="22" rx="8" fill="#0c1727" stroke="#2f4f70" stroke-width="1"/>
+      <text x="10" y="16" fill="#ff9d74" font-size="11" font-family="Verdana, Arial, sans-serif" font-weight="700">ATTACK</text>
+      <text x="102" y="16" text-anchor="middle" fill="#eec95a" font-size="11" font-family="Verdana, Arial, sans-serif" font-weight="700">COMMON</text>
+      <text x="194" y="16" text-anchor="end" fill="#b6cbdf" font-size="11" font-family="Verdana, Arial, sans-serif" font-weight="700">ENEMY</text>
+    </g>
+
+    <!-- Stat row -->
+    <g transform="translate(16 234)">
+      <rect x="0" y="0" width="204" height="24" rx="8" fill="#0b1625" stroke="#274561" stroke-width="1"/>
+      <text x="10" y="17" fill="#ff7f5a" font-size="13" font-family="Verdana, Arial, sans-serif" font-weight="700">DMG 8</text>
+      <text x="194" y="17" text-anchor="end" fill="#66d0ff" font-size="13" font-family="Verdana, Arial, sans-serif" font-weight="700">WARD 0</text>
+    </g>
+
+    <!-- Text body -->
+    <g transform="translate(16 266)">
+      <rect x="0" y="0" width="204" height="42" rx="8" fill="#0a1321" stroke="#1f344d" stroke-width="1"/>
+      <text x="10" y="16" fill="#e6f1ff" font-size="12" font-family="Verdana, Arial, sans-serif">Deal 8 damage.</text>
+      <text x="10" y="31" fill="#b6cce2" font-size="11" font-family="Verdana, Arial, sans-serif">Apply 1 Lag on combo.</text>
+    </g>
+
+    <!-- Footer -->
+    <text x="16" y="320" fill="#96abc1" font-size="10" font-family="Verdana, Arial, sans-serif">ID: BYTE_STRIKE</text>
+    <text x="220" y="320" text-anchor="end" fill="#9db6cf" font-size="10" font-family="Verdana, Arial, sans-serif">Keywords: damage, lag</text>
+  </g>
+</svg>

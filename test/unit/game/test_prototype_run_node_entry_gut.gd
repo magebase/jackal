@@ -5,7 +5,7 @@ const PrototypeRunServiceScript = preload("res://src/game/prototype_run_service.
 
 func test_must_enter_and_resolve_before_next_node() -> void:
 	var service := PrototypeRunServiceScript.new()
-	var started := service.start_run("cyber_knight", 777)
+	var started := service.start_run("chrome", 777)
 	assert_true(bool(started.get("ok", false)))
 	assert_false(bool(started.get("current_node_resolved", true)))
 	assert_eq((started.get("next_nodes", []) as Array).size(), 0)
@@ -37,7 +37,7 @@ func test_must_enter_and_resolve_before_next_node() -> void:
 
 func test_cannot_complete_node_before_entering() -> void:
 	var service := PrototypeRunServiceScript.new()
-	var started := service.start_run("cyber_knight", 31415)
+	var started := service.start_run("chrome", 31415)
 	assert_true(bool(started.get("ok", false)))
 
 	var out := service.complete_current_node()

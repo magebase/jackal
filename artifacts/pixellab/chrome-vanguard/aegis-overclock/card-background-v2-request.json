@@ -1,0 +1,13 @@
+{
+  "description": "pixel art full card background panel, cyberpunk steel + arcane circuitry, ornate frame corners, subtle depth and texture, no text",
+  "detail": "highly detailed",
+  "image_size": {
+    "width": 512,
+    "height": 512
+  },
+  "view": "side",
+  "direction": "south-east",
+  "outline": "single color black outline",
+  "no_background": false,
+  "seed": 4004
+}

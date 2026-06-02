@@ -100,7 +100,7 @@ theme_override_constants/separation = 10
 
 [node name="SelfTarget" parent="Battlefield/BattlefieldRow" instance=ExtResource("2_target")]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(320, 460)
+custom_minimum_size = Vector2(160, 230)
 
 [node name="CenterLane" type="VBoxContainer" parent="Battlefield/BattlefieldRow"]
 custom_minimum_size = Vector2(260, 220)
@@ -116,7 +116,7 @@ modulate = Color(1, 1, 1, 0)
 
 [node name="EnemyTarget" parent="Battlefield/BattlefieldRow" instance=ExtResource("2_target")]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(320, 460)
+custom_minimum_size = Vector2(160, 230)
 
 [node name="HandArea" type="PanelContainer" parent="."]
 layout_mode = 1
@@ -208,7 +208,7 @@ stretch_mode = 5
 [node name="EndTurnButton" type="Button" parent="HandArea/HandMargin/HandVBox/InfoRow"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(172, 66)
-text = "END TURN"
+text = ""
 expand_icon = true
 flat = true
 

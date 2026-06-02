@@ -5,7 +5,7 @@
   "arcanaCost": 1,
   "targetMode": "enemy",
   "text": "Deal 6 damage through the Veil.",
-  "tags": ["Strike", "Netweaver"],
+  "tags": ["Strike", "Veilshifter"],
   "effects": {
     "damage": 6
   }

@@ -1,0 +1,13 @@
+{
+  "description": "pixel art card art illustration, full scene composition for Aegis Overclock, show armored chrome vanguard in defensive stance with shield-energy surge and vented heat, mid-shot or full-body only, NO portrait headshot, NO bust, NO face-only crop, clear silhouette, centered action, cyberpunk cybermystic, transparent background, no text, Palette: #070B12 #1B2738 #9FAFC2 #F2FAFF #FF8A2A #FF4A4A",
+  "detail": "highly detailed",
+  "image_size": {
+    "width": 320,
+    "height": 224
+  },
+  "view": "side",
+  "direction": "south-east",
+  "outline": "single color black outline",
+  "no_background": true,
+  "seed": 6201
+}

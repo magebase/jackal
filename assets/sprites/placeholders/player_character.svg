@@ -1,10 +1,38 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
-  <rect width="64" height="64" fill="#1b1f2a"/>
-  <circle cx="32" cy="16" r="8" fill="#f5d7b5"/>
-  <rect x="24" y="24" width="16" height="20" rx="4" fill="#3da5ff"/>
-  <rect x="18" y="28" width="6" height="14" rx="3" fill="#f5d7b5"/>
-  <rect x="40" y="28" width="6" height="14" rx="3" fill="#f5d7b5"/>
-  <rect x="25" y="44" width="6" height="14" rx="3" fill="#64748b"/>
-  <rect x="33" y="44" width="6" height="14" rx="3" fill="#64748b"/>
-  <rect x="28" y="30" width="8" height="6" rx="2" fill="#9dd8ff"/>
+  <defs>
+    <linearGradient id="armor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2e445e"/>
+      <stop offset="100%" stop-color="#152130"/>
+    </linearGradient>
+    <linearGradient id="coat" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4aa9ff"/>
+      <stop offset="100%" stop-color="#2a5f93"/>
+    </linearGradient>
+    <radialGradient id="visor" cx="50%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#b6f4ff" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#2fd8ff" stop-opacity="0.15"/>
+    </radialGradient>
+  </defs>
+
+  <ellipse cx="32" cy="58" rx="16" ry="4" fill="#0a0f18" opacity="0.65"/>
+  <ellipse cx="32" cy="22" rx="15" ry="11" fill="#1d2d42" opacity="0.45"/>
+
+  <path d="M20 44 L24 27 L40 27 L44 44 L38 58 L26 58 Z" fill="url(#coat)"/>
+  <path d="M24 27 L40 27 L38 42 L26 42 Z" fill="url(#armor)"/>
+  <rect x="29" y="31" width="6" height="8" rx="2" fill="#a8f2ff" opacity="0.85"/>
+
+  <rect x="17" y="29" width="7" height="16" rx="3" fill="#24374e"/>
+  <rect x="40" y="29" width="7" height="16" rx="3" fill="#24374e"/>
+  <rect x="17" y="41" width="7" height="4" rx="2" fill="#40d9ff" opacity="0.7"/>
+  <rect x="40" y="41" width="7" height="4" rx="2" fill="#40d9ff" opacity="0.7"/>
+
+  <rect x="25" y="44" width="6" height="14" rx="2" fill="#344e6d"/>
+  <rect x="33" y="44" width="6" height="14" rx="2" fill="#344e6d"/>
+  <rect x="25" y="54" width="6" height="4" rx="1" fill="#151d29"/>
+  <rect x="33" y="54" width="6" height="4" rx="1" fill="#151d29"/>
+
+  <circle cx="32" cy="17" r="7.5" fill="#f3cfad"/>
+  <path d="M24 16 Q32 8 40 16 L40 19 L24 19 Z" fill="#172334"/>
+  <rect x="27" y="17" width="10" height="3" rx="1.5" fill="url(#visor)"/>
+  <rect x="28" y="21" width="8" height="2" rx="1" fill="#d3a787"/>
 </svg>
